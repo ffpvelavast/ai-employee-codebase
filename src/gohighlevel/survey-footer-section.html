@@ -1,0 +1,165 @@
+<!-- ==========================================================================
+     ASAP AI - AGENT SURVEY FOOTER SECTION (WARM EDITORIAL PALETTE)
+     Component File: src/gohighlevel/survey-footer-section.html
+     ========================================================================== -->
+
+<footer class="asap-survey-footer-root">
+  <div class="asap-survey-footer-container">
+    
+    <!-- Privacy & Security Guarantee Card -->
+    <div class="asap-survey-privacy-box">
+      <div class="asap-privacy-icon-wrap">
+        <svg class="asap-privacy-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <polyline points="9 12 11 14 15 10"></polyline>
+        </svg>
+      </div>
+      <div class="asap-privacy-content">
+        <h4 class="asap-privacy-title">Confidential &amp; Anonymous</h4>
+        <p class="asap-privacy-text">
+          Individual responses are kept strictly confidential by ASAP AI Asia Pte Ltd. Data gathered from this research is aggregated to analyze workflow bottlenecks and improve property automation tools.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright & Brand Links -->
+    <div class="asap-survey-bottom-row">
+      <p class="asap-survey-copyright">
+        &copy; 2026 ASAP AI Asia Pte Ltd. All rights reserved.
+      </p>
+      <div class="asap-survey-footer-links">
+        <a href="https://demo.asapai.ai/landing-page-page" class="asap-footer-link">Back to ASAP AI</a>
+        <span class="asap-footer-sep">&middot;</span>
+        <a href="mailto:support@asapai.com" class="asap-footer-link">support@asapai.com</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  .asap-survey-footer-root {
+    width: 100% !important;
+    background-color: #fbf9f5 !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+    padding: 40px 24px 60px 24px !important;
+    box-sizing: border-box !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  .asap-survey-footer-container {
+    max-width: 820px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Privacy Notice Box */
+  .asap-survey-privacy-box {
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 18px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    text-align: left;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  }
+
+  .asap-privacy-icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(229, 46, 46, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .asap-privacy-shield {
+    width: 18px;
+    height: 18px;
+    color: #e52e2e;
+  }
+
+  .asap-privacy-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .asap-privacy-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 14px;
+    font-weight: 700;
+    color: #18181b;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .asap-privacy-text {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #6b7280;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  /* Bottom Row */
+  .asap-survey-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: #6b7280;
+    padding-top: 10px;
+  }
+
+  .asap-survey-copyright {
+    margin: 0;
+  }
+
+  .asap-survey-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .asap-footer-link {
+    color: #4b5563;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .asap-footer-link:hover {
+    color: #e52e2e;
+  }
+
+  .asap-footer-sep {
+    color: #9ca3af;
+  }
+
+  @media (max-width: 640px) {
+    .asap-survey-privacy-box {
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+    }
+    .asap-survey-bottom-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+</style>

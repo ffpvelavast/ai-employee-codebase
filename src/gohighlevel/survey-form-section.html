@@ -1,0 +1,530 @@
+<!-- ==========================================================================
+     ASAP AI - GHL NATIVE SURVEY FORM THEME & DYNAMIC BRANCHING
+     Component File: src/gohighlevel/survey-form-section.html
+     
+     Usage:
+     - Place in a "Custom HTML / JS" element below your GHL Native Form, OR
+       add into Page Tracking Code (Footer Code / Header Code)
+     - Applies the clean Warm Editorial Aesthetic:
+       * Page Background: #fbf9f5 (Warm Soft Cream)
+       * Question Cards: #ffffff (Elevated White Cards)
+       * Option Pills: #f5f2eb (Sand surface) with normal 400 font weight
+       * Selected Option: #18181b (Deep Black) with #e52e2e Red accent indicator
+       * Maximum 2 checkboxes allowed for Q4 & Q5 (auto-disables remaining)
+       * Dynamic Branching logic for Q11 -> Q12 (Viewing / Lead / Both / Neither)
+     ========================================================================== -->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  /* 1. Page Background & Section Isolation */
+  body,
+  .preview-container,
+  #section-tPZRuwG2v6,
+  .section-tPZRuwG2v6 {
+    background-color: #fbf9f5 !important;
+    color: #18181b !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  #section-tPZRuwG2v6 {
+    padding-top: 20px !important;
+    padding-bottom: 80px !important;
+  }
+
+  /* 2. Form Builder Container Clean Reset & Thank You Screen Fix */
+  .ghl-form-wrap,
+  #_builder-form,
+  .form-builder--wrap,
+  .form-builder--wrap-full,
+  .cform-68XkDaypdV,
+  #form-68XkDaypdV {
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 820px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  /* Fix post-submission GHL inline min-height (resets 7000px+ height after submit) */
+  #_builder-form:has(.thank-you-message),
+  .ghl-form-wrap:has(.thank-you-message),
+  .cform-68XkDaypdV:has(.thank-you-message),
+  #_builder-form[style*="min-height"]:has(.thank-you-message) {
+    min-height: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .thank-you-message {
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  /* 3. Question Cards: Crisp White Floating Cards */
+  .col-12.form-field-wrapper {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.07) !important;
+    border-radius: 20px !important;
+    padding: 26px 28px !important;
+    margin-bottom: 24px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .col-12.form-field-wrapper:hover {
+    border-color: rgba(0, 0, 0, 0.14) !important;
+    box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .col-12.form-field-wrapper:has(input:checked) {
+    border-color: rgba(229, 46, 46, 0.3) !important;
+    box-shadow: 0 12px 30px -8px rgba(229, 46, 46, 0.1) !important;
+  }
+
+  /* Card highlight when required field has error */
+  .col-12.form-field-wrapper:has(.error),
+  .col-12.form-field-wrapper:has(.has-error),
+  .col-12.form-field-wrapper:has(.text-danger) {
+    border-color: rgba(229, 46, 46, 0.6) !important;
+    box-shadow: 0 10px 25px -4px rgba(229, 46, 46, 0.12) !important;
+  }
+
+  /* Style GHL validation error notices cleanly */
+  .help-block,
+  .error-msg,
+  .text-danger,
+  .form-builder--item .error {
+    color: #e52e2e !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    margin-top: 10px !important;
+    display: block !important;
+  }
+
+  /* 4. Question Titles & Labels */
+  .field-label,
+  .label-alignment,
+  .form-builder--item > label,
+  .form-field-container > label {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 750 !important;
+    color: #18181b !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.015em !important;
+    margin-bottom: 18px !important;
+    display: block !important;
+  }
+
+  .field-label span,
+  .label-alignment span {
+    color: #e52e2e !important;
+    font-weight: 800 !important;
+  }
+
+  /* 5. Radio & Checkbox Bubble Options (Regular 400 Font Weight) */
+  .bubble-option-container,
+  .option-radio-bubble,
+  .option-checkbox-bubble,
+  .bubble-checkbox,
+  .standard-radio-container {
+    width: 100% !important;
+    display: block !important;
+    margin-bottom: 9px !important;
+  }
+
+  .bubble-label,
+  .bubble-checkbox-label,
+  label.bubble-label,
+  label.bubble-checkbox-label,
+  .bubble-option-container label,
+  .bubble-checkbox label {
+    background-color: #f5f2eb !important;
+    border: 1.5px solid rgba(0, 0, 0, 0.05) !important;
+    color: #1f2937 !important;
+    border-radius: 14px !important;
+    padding: 14px 20px !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 14.5px !important;
+    font-weight: 400 !important; /* Regular font weight for options */
+    line-height: 1.4 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    position: relative !important;
+  }
+
+  .bubble-label:hover,
+  .bubble-checkbox-label:hover,
+  label.bubble-label:hover,
+  label.bubble-checkbox-label:hover {
+    background-color: #ede8dc !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    color: #000000 !important;
+    font-weight: 400 !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .bubble-radio,
+  .bubble-checkbox input[type="checkbox"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: 18px !important;
+    height: 18px !important;
+    border: 2px solid #a1a1aa !important;
+    border-radius: 50% !important;
+    outline: none !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+  }
+
+  .bubble-checkbox input[type="checkbox"] {
+    border-radius: 5px !important;
+  }
+
+  .bubble-checkbox-label.asap-option-disabled,
+  label.asap-option-disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    background-color: #ede8dc !important;
+    border-color: rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .bubble-checkbox input[type="checkbox"]::before,
+  .bubble-checkbox input[type="checkbox"]::after,
+  .bubble-checkbox-label::before,
+  .bubble-checkbox-label::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .bubble-label:has(input:checked),
+  .bubble-checkbox-label:has(input:checked),
+  label.bubble-label:has(input:checked),
+  label.bubble-checkbox-label:has(input:checked) {
+    background-color: #18181b !important;
+    border-color: #18181b !important;
+    color: #ffffff !important;
+    font-weight: 400 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .bubble-label:has(input:checked) .bubble-radio {
+    border-color: #e52e2e !important;
+    background-color: #e52e2e !important;
+    box-shadow: inset 0 0 0 3.5px #ffffff !important;
+  }
+
+  .bubble-checkbox-label:has(input:checked) input[type="checkbox"],
+  .bubble-checkbox input[type="checkbox"]:checked {
+    border-color: #e52e2e !important;
+    background-color: #e52e2e !important;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-size: 13px 13px !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* 6. Inter-Survey Headings */
+  .heading-element,
+  .text-element,
+  .text-element div,
+  .text-element p,
+  .text-element h1,
+  .text-element h2,
+  .text-element h3,
+  .text-element span {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .col-12.form-field-wrapper:has(.heading-element),
+  #el_TBmPjtzVGVSPNqxYpBuQ_header_5,
+  #el_TBmPjtzVGVSPNqxYpBuQ_header_7,
+  #el_TBmPjtzVGVSPNqxYpBuQ_header_15,
+  #el_TBmPjtzVGVSPNqxYpBuQ_header_16,
+  #el_TBmPjtzVGVSPNqxYpBuQ_header_18,
+  #el_TBmPjtzVGVSPNqxYpBuQ_header_20,
+  #el_TBmPjtzVGVSPNqxYpBuQ_header_23,
+  [id*="_header_"] {
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 16px 4px 4px 4px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .heading-element p,
+  .heading-element h1,
+  .heading-element span {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    color: #18181b !important;
+    letter-spacing: -0.015em !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+  }
+
+  #el_TBmPjtzVGVSPNqxYpBuQ_header_15 span,
+  #el_TBmPjtzVGVSPNqxYpBuQ_header_11 span,
+  #el_TBmPjtzVGVSPNqxYpBuQ_header_23 span,
+  [id*="header_15"] span,
+  [id*="header_23"] span {
+    font-size: 19px !important;
+    font-weight: 850 !important;
+    color: #18181b !important;
+    display: block !important;
+    padding-bottom: 0 !important;
+    border: none !important;
+    border-bottom: none !important;
+  }
+
+  /* 7. Turnstile / Captcha Card */
+  .col-12.form-field-wrapper:has(.captcha-container),
+  #el_TBmPjtzVGVSPNqxYpBuQ_captcha_25,
+  #el_TBmPjtzVGVSPNqxYpBuQ_captcha_23,
+  #el_TBmPjtzVGVSPNqxYpBuQ_captcha_19,
+  [id*="_captcha_"] {
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 4px 0 !important;
+    margin-top: 4px !important;
+    margin-bottom: 8px !important;
+    min-height: auto !important;
+  }
+
+  .captcha-container,
+  .captcha-container .flex-col {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .captcha-container label {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #71717a !important;
+    margin-bottom: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  /* 8. Full-Width Red Submit CTA Button */
+  .col-12.form-field-wrapper:has(.form-builder--btn-submit) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-top: 24px !important;
+  }
+
+  .btn.btn-dark.button-element,
+  .form-builder--btn-submit button {
+    background: #e52e2e !important;
+    background-color: #e52e2e !important;
+    color: #ffffff !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.01em !important;
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 16px 36px !important;
+    box-shadow: 0 10px 25px -4px rgba(229, 46, 46, 0.4) !important;
+    transition: all 0.25s ease !important;
+    cursor: pointer !important;
+    width: 100% !important;
+  }
+
+  .btn.btn-dark.button-element:hover,
+  .form-builder--btn-submit button:hover {
+    background-color: #c92525 !important;
+    box-shadow: 0 14px 30px -4px rgba(229, 46, 46, 0.55) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  /* 9. Mobile Responsiveness */
+  @media (max-width: 640px) {
+    .col-12.form-field-wrapper {
+      padding: 20px 16px !important;
+      border-radius: 16px !important;
+      margin-bottom: 18px !important;
+    }
+    .field-label {
+      font-size: 15.5px !important;
+    }
+    .bubble-label,
+    .bubble-checkbox-label {
+      padding: 12px 14px !important;
+      font-size: 13.5px !important;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  /* ==========================================================================
+     1. DISABLE REMAINING CHECKBOXES ONCE 2 ARE SELECTED (Q4 & Q5)
+     ========================================================================== */
+  function setupMaxTwoCheckboxes() {
+    const q4Boxes = document.querySelectorAll('input[type="checkbox"][name*="biu5mk6365Z9qVZZF0PF"]');
+    const q5Boxes = document.querySelectorAll('input[type="checkbox"][name*="YBQNDTjW9SMhtgc7N2Rc"]');
+
+    function applyDisableLogic(checkboxList, maxAllowed) {
+      if (!checkboxList || checkboxList.length === 0) return;
+
+      function updateDisabledState() {
+        let checkedCount = 0;
+        checkboxList.forEach(function(cb) {
+          if (cb.checked) checkedCount++;
+        });
+
+        const shouldDisableUnchecked = checkedCount >= maxAllowed;
+
+        checkboxList.forEach(function(cb) {
+          const parentLabel = cb.closest('label');
+          if (!cb.checked) {
+            cb.disabled = shouldDisableUnchecked;
+            if (parentLabel) {
+              if (shouldDisableUnchecked) {
+                parentLabel.classList.add('asap-option-disabled');
+                parentLabel.style.opacity = '0.45';
+                parentLabel.style.cursor = 'not-allowed';
+                parentLabel.style.pointerEvents = 'none';
+              } else {
+                parentLabel.classList.remove('asap-option-disabled');
+                parentLabel.style.opacity = '1';
+                parentLabel.style.cursor = 'pointer';
+                parentLabel.style.pointerEvents = 'auto';
+              }
+            }
+          } else {
+            cb.disabled = false;
+            if (parentLabel) {
+              parentLabel.classList.remove('asap-option-disabled');
+              parentLabel.style.opacity = '1';
+              parentLabel.style.cursor = 'pointer';
+              parentLabel.style.pointerEvents = 'auto';
+            }
+          }
+        });
+      }
+
+      checkboxList.forEach(function(box) {
+        if (!box.dataset.maxLimitAttached) {
+          box.dataset.maxLimitAttached = 'true';
+          box.addEventListener('change', updateDisabledState);
+        }
+      });
+
+      updateDisabledState();
+    }
+
+    applyDisableLogic(q4Boxes, 2);
+    applyDisableLogic(q5Boxes, 2);
+  }
+
+  /* ==========================================================================
+     2. ENSURE ALL QUESTIONS ARE FULLY VISIBLE
+     ========================================================================== */
+  function ensureQuestionsVisible() {
+    const allCards = document.querySelectorAll('.col-12.form-field-wrapper');
+    allCards.forEach(function(card) {
+      if (card && card.style.display === 'none') {
+        card.style.setProperty('display', 'block', 'important');
+      }
+    });
+  }
+
+  /* ==========================================================================
+     3. CLEAN UP ANY RESIDUAL HEADINGS / SUBHEADERS
+     ========================================================================== */
+  function cleanSubheaders() {
+    const subheaders = document.querySelectorAll(
+      '.col-12.form-field-wrapper:has(.heading-element), [id*="_header_"]'
+    );
+    subheaders.forEach(function(el) {
+      el.style.setProperty('background', 'transparent', 'important');
+      el.style.setProperty('border', 'none', 'important');
+      el.style.setProperty('box-shadow', 'none', 'important');
+      el.style.setProperty('padding-bottom', '0', 'important');
+      el.style.setProperty('margin-bottom', '0', 'important');
+    });
+  }
+
+  /* ==========================================================================
+     4. FIX THANK YOU SCREEN HEIGHT & AUTO-SCROLL
+     ========================================================================== */
+  function fixThankYouScreen() {
+    const thankYouMsg = document.querySelector('.thank-you-message');
+    if (thankYouMsg) {
+      const formBuilder = document.getElementById('_builder-form');
+      if (formBuilder) {
+        formBuilder.style.setProperty('min-height', 'auto', 'important');
+        formBuilder.style.setProperty('height', 'auto', 'important');
+        formBuilder.style.setProperty('padding', '0', 'important');
+      }
+
+      if (!window.hasScrolledToThankYou) {
+        window.hasScrolledToThankYou = true;
+        const surveySection = document.getElementById('section-tPZRuwG2v6') || thankYouMsg;
+        if (surveySection) {
+          surveySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+  }
+
+  function init() {
+    setupMaxTwoCheckboxes();
+    ensureQuestionsVisible();
+    cleanSubheaders();
+    fixThankYouScreen();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  const observer = new MutationObserver(function() {
+    init();
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+</script>

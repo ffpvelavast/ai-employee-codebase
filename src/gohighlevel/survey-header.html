@@ -1,0 +1,112 @@
+<!-- ==========================================================================
+     ASAP AI - AGENT SURVEY HEADER (LIGHT / CLEAN THEME)
+     Component File: src/gohighlevel/survey-header.html
+     ========================================================================== -->
+
+<header id="asapSurveyHeader" class="asap-survey-header-root">
+  <div class="asap-survey-header-container">
+    
+    <!-- Logo -->
+    <a href="https://demo.asapai.ai/landing-page-page" class="asap-survey-logo" aria-label="ASAP AI Home">
+      <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/VU1vYA2ZpTbrXSZ2wwtg/media/6a980b5f738fb3768deca63e.svg" alt="ASAP AI" class="asap-survey-logo-img">
+    </a>
+
+    <!-- Right Badge: Survey Status / Time -->
+    <div class="asap-survey-header-meta">
+      <div class="asap-survey-badge">
+        <span class="asap-survey-dot"></span>
+        <span class="asap-survey-badge-text">3-Min Survey &middot; Anonymous</span>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  .asap-survey-header-root {
+    width: 100% !important;
+    background-color: #ffffff !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02) !important;
+  }
+
+  .asap-survey-header-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+
+  .asap-survey-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .asap-survey-logo:hover {
+    opacity: 0.85;
+  }
+
+  .asap-survey-logo-img {
+    height: 28px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .asap-survey-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .asap-survey-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f5f2eb;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 9999px;
+    padding: 6px 14px;
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .asap-survey-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #e52e2e;
+    box-shadow: 0 0 6px rgba(229, 46, 46, 0.5);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .asap-survey-header-container {
+      padding: 14px 18px;
+    }
+    .asap-survey-logo-img {
+      height: 24px;
+    }
+    .asap-survey-badge-text {
+      font-size: 11px;
+    }
+  }
+</style>

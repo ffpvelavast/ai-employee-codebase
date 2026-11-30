@@ -1,0 +1,205 @@
+<!-- ==========================================================================
+     ASAP AI - AGENT SURVEY HERO HEADER / INTRO SECTION (WARM EDITORIAL PALETTE)
+     Component File: src/gohighlevel/survey-hero-section.html
+     
+     Palette:
+     - Warm Sand / Cream Background (#fbf9f5)
+     - Deep Charcoal Headlines (#18181b)
+     - Italic Editorial Serif Accent in Burgundy / Espresso (#382f2d)
+     - ASAP AI Red Dot (#e52e2e)
+     ========================================================================== -->
+
+<section class="asap-survey-hero-section">
+  <div class="asap-survey-hero-container">
+    
+    <!-- Red Eyebrow Kicker -->
+    <span class="asap-survey-kicker">AGENT SURVEY &middot; CONFIDENTIAL &amp; ANONYMOUS</span>
+
+    <!-- High-Impact Display Headline -->
+    <h1 class="asap-survey-title">
+      Where does your<br>
+      <span class="serif-italic">week actually go</span><span class="period-red">?</span>
+    </h1>
+
+    <!-- Descriptive Narrative -->
+    <p class="asap-survey-lead">
+      Take this quick 3-minute survey to discover where your time goes, how you manage leads and property viewings, and what challenges you face as a property agent. Your feedback directly shapes real tools designed to eliminate admin and win back your hours.
+    </p>
+
+    <!-- Trust / Expectation Indicators (Pills) -->
+    <div class="asap-survey-indicators">
+      <div class="asap-survey-ind-pill">
+        <svg class="asap-ind-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>~3 Minutes</span>
+      </div>
+      <div class="asap-survey-ind-pill">
+        <svg class="asap-ind-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>13 Multiple Choice</span>
+      </div>
+      <div class="asap-survey-ind-pill">
+        <svg class="asap-ind-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>100% Anonymous</span>
+      </div>
+      <div class="asap-survey-ind-pill">
+        <svg class="asap-ind-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>No Typing Required</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
+
+  /* Hero Section Surface */
+  .asap-survey-hero-section {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    background-color: #fbf9f5 !important;
+    color: #18181b !important;
+    padding: 70px 24px 44px 24px;
+    box-sizing: border-box;
+    width: 100%;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+  }
+
+  .asap-survey-hero-container {
+    max-width: 820px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Red Eyebrow Kicker */
+  .asap-survey-kicker {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e52e2e;
+    margin-bottom: 18px;
+    display: inline-block;
+    line-height: 1.2;
+  }
+
+  /* Main Headline */
+  .asap-survey-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: #18181b;
+    margin: 0 0 20px 0;
+    max-width: 720px;
+  }
+
+  .asap-survey-title .serif-italic {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-style: italic;
+    font-weight: 600;
+    color: #2e2624;
+    letter-spacing: -0.02em;
+  }
+
+  .asap-survey-title .period-red {
+    color: #e52e2e;
+  }
+
+  /* Descriptive Narrative */
+  .asap-survey-lead {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 16px;
+    line-height: 1.62;
+    color: #4b5563;
+    margin: 0 0 32px 0;
+    font-weight: 450;
+    max-width: 660px;
+  }
+
+  /* Trust Indicators Grid */
+  .asap-survey-indicators {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .asap-survey-ind-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 9999px;
+    padding: 8px 16px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .asap-survey-ind-pill:hover {
+    border-color: rgba(229, 46, 46, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .asap-ind-icon {
+    width: 15px;
+    height: 15px;
+    color: #e52e2e;
+    stroke-width: 2.2;
+    flex-shrink: 0;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .asap-survey-hero-section {
+      padding: 50px 20px 36px 20px;
+    }
+    .asap-survey-title {
+      font-size: 38px;
+      line-height: 1.1;
+    }
+    .asap-survey-lead {
+      font-size: 14.5px;
+      margin-bottom: 26px;
+    }
+    .asap-survey-ind-pill {
+      font-size: 12px;
+      padding: 6px 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .asap-survey-title {
+      font-size: 32px;
+    }
+    .asap-survey-indicators {
+      gap: 8px;
+    }
+  }
+</style>
