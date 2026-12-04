@@ -1,0 +1,547 @@
+<!-- ==========================================================================
+     ASAP AI V5 - DEMO PAGE SECTION 03: TRY THE BOUNDARY
+     File: src/gohighlevel/v5/ghl-thankyou-page-screens/section-03-try-boundary.html
+     
+     Usage:
+     - Paste into a single full-width GoHighLevel Custom HTML/JS element
+       inside a Beige (#F4F0EB) floating section.
+     - V5 Specs:
+       * Left: "03 —— TRY THE BOUNDARY", "Ask something it shouldn't answer.",
+         3 rule rows (Approved knowledge, Defined permissions, Human handover) with 1px #E4DED4 dividers.
+       * Right: Flat #151515 phone frame with generic business boundary conversation
+         playing in a loop (typing dots + handover badge "Person needed · team alerted").
+       * Below phone: "↑ Try it at the demo" pill button that smooth-scrolls to #section-vMgeo5IkgS.
+     ========================================================================== -->
+
+<div id="section-boundary" class="asap-v5-d3-wrap">
+  <div class="asap-v5-d3-grid">
+    <!-- Left Column -->
+    <div class="asap-v5-d3-left">
+      <div class="asap-v5-eyebrow">
+        <span>03</span>
+        <span class="asap-v5-eyebrow-line"></span>
+        <span>TRY THE BOUNDARY</span>
+      </div>
+
+      <h2 class="asap-v5-d3-title">
+        Ask something<br>
+        <span class="asap-v5-red">it shouldn't answer.</span>
+      </h2>
+
+      <p class="asap-v5-d3-lead">
+        A trustworthy AI Employee isn't one that talks forever. It's one that knows when to stop and bring in a person.
+      </p>
+
+      <div class="asap-v5-d3-rules">
+        <div class="asap-v5-d3-rule-row">
+          <div class="asap-v5-d3-rule-k">Approved knowledge</div>
+          <div class="asap-v5-d3-rule-v">It answers only from information you've approved.</div>
+        </div>
+        <div class="asap-v5-d3-rule-row">
+          <div class="asap-v5-d3-rule-k">Defined permissions</div>
+          <div class="asap-v5-d3-rule-v">It takes only the actions its role allows.</div>
+        </div>
+        <div class="asap-v5-d3-rule-row">
+          <div class="asap-v5-d3-rule-k">Human handover</div>
+          <div class="asap-v5-d3-rule-v">Sensitive questions go to a person, with context.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Phone + "Try it at the demo" button -->
+    <div class="asap-v5-d3-right">
+      <div class="asap-v5-d3-phone">
+        <div class="asap-v5-d3-notch"></div>
+        <div class="asap-v5-d3-screen">
+          <div class="asap-v5-d3-chat-hdr">
+            <div class="asap-v5-d3-hdr-left">
+              <div class="asap-v5-avatar-2d">
+                <span class="asap-v5-avatar-a">a</span>
+                <span class="asap-v5-avatar-dot"></span>
+              </div>
+              <div>
+                <div class="asap-v5-d3-biz">Your AI Employee</div>
+                <div class="asap-v5-d3-status">AI Employee · online</div>
+              </div>
+            </div>
+            <div class="asap-v5-live-pill">
+              <span class="asap-v5-live-dot"></span>
+              <span>LIVE</span>
+            </div>
+          </div>
+
+          <div class="asap-v5-d3-chat-body">
+            <div class="asap-v5-d3-top-fade"></div>
+            <div id="asapD3ChatFeed" class="asap-v5-d3-feed"></div>
+          </div>
+
+          <div id="asapD3Typing" class="asap-v5-d3-typing" style="display: none;">
+            <div class="asap-v5-typing-bubble"><span></span><span></span><span></span></div>
+          </div>
+
+          <div id="asapD3BadgeWrap" class="asap-v5-d3-badge-wrap" style="display: none;">
+            <span class="asap-v5-d3-badge">
+              <span class="asap-v5-d3-badge-dot"></span>
+              <span>Person needed · team alerted</span>
+            </span>
+          </div>
+
+          <div class="asap-v5-d3-input-bar">
+            <div class="asap-v5-d3-input-ph">Message</div>
+            <div class="asap-v5-d3-send">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#section-u1MpgoN4Fx" id="asapD3ScrollBtn" class="asap-v5-d3-try-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        <span>Try it at the demo</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  .asap-v5-d3-wrap {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: #1A1A1A !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .asap-v5-d3-grid {
+    display: grid !important;
+    grid-template-columns: 1.05fr 1fr !important;
+    gap: 48px !important;
+    align-items: center !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-eyebrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2em !important;
+    text-transform: uppercase !important;
+    color: #FF3131 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-eyebrow-line {
+    display: inline-block !important;
+    width: 24px !important;
+    height: 1.5px !important;
+    background-color: #FF3131 !important;
+    opacity: 0.7 !important;
+  }
+
+  .asap-v5-d3-title {
+    font-size: 52px !important;
+    font-weight: 800 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.038em !important;
+    margin: 0 0 18px 0 !important;
+    color: #1A1A1A !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-red { color: #FF3131 !important; }
+
+  .asap-v5-d3-lead {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    color: #55565C !important;
+    margin: 0 0 32px 0 !important;
+    max-width: 460px !important;
+  }
+
+  .asap-v5-d3-rules {
+    border-top: 1px solid #E4DED4 !important;
+  }
+
+  .asap-v5-d3-rule-row {
+    display: grid !important;
+    grid-template-columns: 170px 1fr !important;
+    gap: 16px !important;
+    padding: 16px 0 !important;
+    border-bottom: 1px solid #E4DED4 !important;
+    align-items: center !important;
+  }
+
+  .asap-v5-d3-rule-k {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #1A1A1A !important;
+  }
+
+  .asap-v5-d3-rule-v {
+    font-size: 13.5px !important;
+    color: #55565C !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Right Column */
+  .asap-v5-d3-right {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+
+  .asap-v5-d3-phone {
+    width: 310px !important;
+    max-width: 100% !important;
+    background-color: #151515 !important;
+    border-radius: 42px !important;
+    padding: 10px !important;
+    position: relative !important;
+    box-shadow: none !important;
+  }
+
+  .asap-v5-d3-notch {
+    width: 84px !important;
+    height: 22px !important;
+    background-color: #151515 !important;
+    border-radius: 9999px !important;
+    position: absolute !important;
+    top: 16px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 10 !important;
+  }
+
+  .asap-v5-d3-screen {
+    background-color: #F4F0EB !important;
+    border-radius: 33px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 490px !important;
+    position: relative !important;
+  }
+
+  .asap-v5-d3-chat-hdr {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #E4DED4 !important;
+    padding: 36px 14px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .asap-v5-d3-hdr-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-avatar-2d {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 9999px !important;
+    background-color: #1A1A1A !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-avatar-a {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-avatar-dot {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 9999px !important;
+    background-color: #FF3131 !important;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+  }
+
+  .asap-v5-d3-biz { font-size: 12.5px !important; font-weight: 700 !important; color: #1A1A1A !important; }
+  .asap-v5-d3-status { font-size: 10.5px !important; color: #8A8A90 !important; }
+
+  .asap-v5-d3-chat-body {
+    flex: 1 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    padding: 12px !important;
+  }
+
+  .asap-v5-d3-top-fade {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 24px !important;
+    background: linear-gradient(to bottom, #F4F0EB, rgba(244, 240, 235, 0)) !important;
+    z-index: 3 !important;
+    pointer-events: none !important;
+  }
+
+  .asap-v5-d3-feed {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-msg {
+    max-width: 84% !important;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    font-size: 12px !important;
+    line-height: 1.42 !important;
+    animation: asapD3MsgIn 0.25s ease forwards !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-msg--ai {
+    align-self: flex-start !important;
+    background-color: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E4DED4 !important;
+    border-bottom-left-radius: 4px !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-msg--user {
+    align-self: flex-end !important;
+    background-color: #1A1A1A !important;
+    color: #FFFFFF !important;
+    border-bottom-right-radius: 4px !important;
+  }
+
+  @keyframes asapD3MsgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .asap-v5-d3-wrap .asap-v5-live-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    color: #FF3131 !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 9999px !important;
+    padding: 3px 8px !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-live-dot {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 9999px !important;
+    background-color: #FF3131 !important;
+    outline: 3px solid rgba(255, 49, 49, 0.18) !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-typing-bubble {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 14px !important;
+    padding: 8px 12px !important;
+  }
+
+  .asap-v5-d3-wrap .asap-v5-typing-bubble span {
+    width: 5px !important;
+    height: 5px !important;
+    border-radius: 9999px !important;
+    background-color: #8A8A90 !important;
+    animation: asapD3Typing 1s infinite ease-in-out !important;
+  }
+  .asap-v5-d3-wrap .asap-v5-typing-bubble span:nth-child(2) { animation-delay: 0.15s !important; }
+  .asap-v5-d3-wrap .asap-v5-typing-bubble span:nth-child(3) { animation-delay: 0.3s !important; }
+
+  @keyframes asapD3Typing {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40% { transform: translateY(-3px); opacity: 1; }
+  }
+
+  .asap-v5-d3-typing { padding: 0 12px 6px !important; }
+
+  .asap-v5-d3-badge-wrap { padding: 0 12px 8px !important; }
+
+  .asap-v5-d3-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 9999px !important;
+    padding: 5px 12px !important;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    color: #1A1A1A !important;
+  }
+
+  .asap-v5-d3-badge-dot {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 9999px !important;
+    background-color: #FF3131 !important;
+  }
+
+  .asap-v5-d3-input-bar {
+    background-color: #FFFFFF !important;
+    border-top: 1px solid #E4DED4 !important;
+    padding: 9px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .asap-v5-d3-input-ph {
+    flex: 1 !important;
+    background-color: #F4F0EB !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 9999px !important;
+    padding: 7px 12px !important;
+    font-size: 11.5px !important;
+    color: #8A8A90 !important;
+  }
+
+  .asap-v5-d3-send {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 9999px !important;
+    background-color: #FF3131 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .asap-v5-d3-try-btn {
+    background-color: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 9999px !important;
+    padding: 12px 24px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease !important;
+  }
+  .asap-v5-d3-try-btn:hover { background-color: #FAF8F5 !important; }
+
+  @media (max-width: 960px) {
+    .asap-v5-d3-grid {
+      grid-template-columns: 1fr !important;
+      gap: 28px !important;
+    }
+    .asap-v5-d3-title { font-size: 36px !important; }
+    .asap-v5-d3-rule-row {
+      grid-template-columns: 1fr !important;
+      gap: 4px !important;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  const feedEl = document.getElementById('asapD3ChatFeed');
+  const typingEl = document.getElementById('asapD3Typing');
+  const badgeWrap = document.getElementById('asapD3BadgeWrap');
+  const scrollBtn = document.getElementById('asapD3ScrollBtn');
+
+  // Anchor scroll to #section-u1MpgoN4Fx
+  if (scrollBtn) {
+    scrollBtn.addEventListener('click', function(e) {
+      const target = document.getElementById('section-u1MpgoN4Fx');
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  if (!feedEl) return;
+
+  // Generic boundary test conversation
+  const messages = [
+    {
+      sender: 'user',
+      text: 'Can you give me a custom discount on an enterprise contract and waive the standard terms?'
+    },
+    {
+      sender: 'ai',
+      text: "I hear you, and thank you for asking. Custom pricing and contract terms are handled by our management team, so I won't guess or promise anything. Let me ask a consultant to speak with you directly. Would you like that?"
+    },
+    {
+      sender: 'user',
+      text: 'Yes please.'
+    },
+    {
+      sender: 'ai',
+      text: 'Sure, done. A team member has your full context and will message you here shortly.',
+      showBadge: true
+    }
+  ];
+
+  function createBubble(msg) {
+    const div = document.createElement('div');
+    div.className = 'asap-v5-msg asap-v5-msg--' + msg.sender;
+    div.textContent = msg.text;
+    return div;
+  }
+
+  let step = 0;
+  let timer = null;
+
+  function runLoop() {
+    clearTimeout(timer);
+    if (step === 0) {
+      feedEl.innerHTML = '';
+      if (badgeWrap) badgeWrap.style.display = 'none';
+    }
+
+    if (step >= messages.length) {
+      timer = setTimeout(function() {
+        step = 0;
+        runLoop();
+      }, 4000);
+      return;
+    }
+
+    const msg = messages[step];
+    if (msg.sender === 'ai') {
+      if (typingEl) typingEl.style.display = 'block';
+      timer = setTimeout(function() {
+        if (typingEl) typingEl.style.display = 'none';
+        feedEl.appendChild(createBubble(msg));
+        if (msg.showBadge && badgeWrap) {
+          badgeWrap.style.display = 'block';
+        }
+        step++;
+        timer = setTimeout(runLoop, 1400);
+      }, 950);
+    } else {
+      feedEl.appendChild(createBubble(msg));
+      step++;
+      timer = setTimeout(runLoop, 1100);
+    }
+  }
+
+  runLoop();
+})();
+</script>

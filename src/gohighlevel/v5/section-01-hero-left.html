@@ -1,0 +1,164 @@
+<!-- ==========================================================================
+     ASAP AI V5 - SECTION 01: HERO LEFT (HEADLINE, SUBTITLE & CTAs)
+     File: src/gohighlevel/v5/section-01-hero-left.html
+     
+     Usage:
+     - Paste into a GoHighLevel Custom HTML/JS element inside the Hero Left Column.
+     - V5 Specs: Quiet eyebrow "01 —— AI EMPLOYEES FOR SINGAPORE BUSINESSES",
+       "Put AI to work. As soon as possible." (Line 1 #1A1A1A, Line 2 #FF3131),
+       flat buttons (no box-shadow).
+     ========================================================================== -->
+
+<div class="asap-v5-hero-left">
+  <div class="asap-v5-eyebrow">
+    <span>01</span>
+    <span class="asap-v5-eyebrow-line"></span>
+    <span>AI EMPLOYEES FOR SINGAPORE BUSINESSES</span>
+  </div>
+
+  <h1 class="asap-v5-hero-title">
+    Put AI to work.<br>
+    <span class="asap-v5-red">As soon as possible.</span>
+  </h1>
+
+  <p class="asap-v5-hero-subtitle">
+    An AI Employee that answers WhatsApp, calls and website enquiries day and night, qualifies every customer and books the appointment. Your team steps in when a person should.
+  </p>
+
+  <div class="asap-v5-hero-actions">
+    <button type="button" class="asap-v5-btn-primary" data-scroll="demo-form,section-form">
+      <span>Create my AI demo</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </button>
+
+    <button type="button" class="asap-v5-btn-secondary" data-scroll="section-film,section-2-video">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="#1A1A1A" stroke="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      <span>Watch the 60-sec film</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  .asap-v5-hero-left {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    text-align: left !important;
+  }
+
+  .asap-v5-eyebrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2em !important;
+    text-transform: uppercase !important;
+    color: #FF3131 !important;
+    margin-bottom: 18px !important;
+  }
+
+  .asap-v5-eyebrow-line {
+    display: inline-block !important;
+    width: 24px !important;
+    height: 1.5px !important;
+    background-color: #FF3131 !important;
+    opacity: 0.7 !important;
+  }
+
+  .asap-v5-hero-title {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 68px !important;
+    font-weight: 800 !important;
+    line-height: 1.0 !important;
+    letter-spacing: -0.04em !important;
+    color: #1A1A1A !important;
+    margin: 0 0 22px 0 !important;
+  }
+
+  .asap-v5-hero-title .asap-v5-red {
+    color: #FF3131 !important;
+  }
+
+  .asap-v5-hero-subtitle {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: #55565C !important;
+    margin: 0 0 32px 0 !important;
+    max-width: 520px !important;
+  }
+
+  .asap-v5-hero-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .asap-v5-btn-primary {
+    background-color: #FF3131 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    padding: 15px 28px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease !important;
+  }
+  .asap-v5-btn-primary:hover {
+    background-color: #E02424 !important;
+  }
+
+  .asap-v5-btn-secondary {
+    background-color: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 9999px !important;
+    padding: 15px 26px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease !important;
+  }
+  .asap-v5-btn-secondary:hover {
+    background-color: #FAF8F5 !important;
+  }
+
+  @media (max-width: 768px) {
+    .asap-v5-eyebrow {
+      font-size: 10.5px !important;
+      margin-bottom: 14px !important;
+    }
+    .asap-v5-hero-title {
+      font-size: 44px !important;
+      margin-bottom: 16px !important;
+    }
+    .asap-v5-hero-subtitle {
+      font-size: 16px !important;
+      margin-bottom: 24px !important;
+    }
+    .asap-v5-hero-actions {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+    .asap-v5-btn-primary,
+    .asap-v5-btn-secondary {
+      width: 100% !important;
+    }
+  }
+</style>

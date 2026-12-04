@@ -1,150 +1,206 @@
 /* ==========================================================================
-   PREMIUM PROGRESS HEADER STYLING
+   ASAP AI - V5 GLOBAL DESIGN SYSTEM & TOKENS
+   File: src/gohighlevel/custom-css-code.css
+   
+   V5 Brand Guide Rules:
+   - One Red: #FF3131 (deletes #E52E2E, #D34138)
+   - One Typeface: Inter + Noto Sans (for non-Latin scripts)
+   - Three Floating Surfaces on #E3DBCF page background:
+     1. Beige (#F4F0EB) -> Hero (01), How it works (05), AI team (08)
+     2. White (#FFFFFF) -> Consultant-led (03), Human + AI (06), FAQ (09)
+     3. Dark Red Gradient (--grad) -> Form (02), Cost (04), Why ASAP AI (07), Footer
+   - Elevation is a 1px solid #E4DED4 line, NEVER a blurred box-shadow.
    ========================================================================== */
 
-/* Header Container Glassmorphism */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap');
 
-/* Header Text Wrapper */
-#paragraph-klI-pke0kX {
-    text-align: center !important;
+:root {
+  --red: #FF3131;
+  --ink: #1A1A1A;
+  --body: #55565C;
+  --mut: #8A8A90;
+  --beige: #F4F0EB;
+  --white: #FFFFFF;
+  --page: #E3DBCF;
+  --line: #E4DED4;
+  --grad: radial-gradient(120% 95% at 88% 105%, #8A1616 0%, #4A0E0E 30%, #1E1011 58%, #121213 80%);
+  --grad-card: radial-gradient(120% 95% at 88% 105%, #8A1616 0%, #4A0E0E 35%, #1E1011 65%, #121213 90%);
+}
+
+/* 1. Page Background & Typography Reset */
+html,
+body,
+.preview-container {
+  background-color: var(--page) !important;
+  color: var(--ink) !important;
+  font-family: 'Inter', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 76px !important; /* Space for mobile sticky CTA bar */
+  }
+}
+
+/* 2. Global Shadow Removal (V5 Rule 1.4: No blurred shadow boxes anywhere) */
+.asap-v5-section,
+.asap-v5-card,
+.asap-v5-btn,
+.asap-v5-phone,
+.btn,
+button {
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 3. Floating Rounded Section Containers */
+.asap-v5-section {
+  max-width: 1280px !important;
+  margin: 14px auto !important;
+  border-radius: 28px !important;
+  padding: 64px 48px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.asap-v5-section--beige {
+  background-color: var(--beige) !important;
+  color: var(--ink) !important;
+  border: 1px solid rgba(26, 26, 26, 0.04) !important;
+}
+
+.asap-v5-section--white {
+  background-color: var(--white) !important;
+  color: var(--ink) !important;
+  border: 1px solid rgba(26, 26, 26, 0.04) !important;
+}
+
+.asap-v5-section--dark {
+  background: var(--grad) !important;
+  color: var(--white) !important;
+  border: none !important;
+}
+
+@media (max-width: 768px) {
+  .asap-v5-section {
+    margin: 8px 8px !important;
+    border-radius: 22px !important;
+    padding: 36px 20px !important;
+  }
+}
+
+/* 4. Quiet Section Labels (V5 Rule 1.2: "01 —— LABEL") */
+.asap-v5-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  color: var(--red) !important;
+  margin-bottom: 16px !important;
+}
+
+.asap-v5-eyebrow-line {
+  display: inline-block !important;
+  width: 24px !important;
+  height: 1.5px !important;
+  background-color: var(--red) !important;
+  opacity: 0.7 !important;
+}
+
+@media (max-width: 768px) {
+  .asap-v5-eyebrow {
+    font-size: 10.5px !important;
     margin-bottom: 12px !important;
+  }
 }
 
-/* Header Text Badge Look */
-#paragraph-klI-pke0kX p {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    color: #008000 !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.12em !important;
-    text-transform: uppercase !important;
-    background: rgba(0, 128, 0, 0.08) !important;
-    border: 1px solid rgba(0, 128, 0, 0.25) !important;
-    padding: 6px 18px !important;
-    border-radius: 100px !important;
-    box-shadow: 0 0 15px rgba(0, 128, 0, 0.1) !important;
+/* 5. V5 Headline Pattern (Line 1 ink/white, Line 2 #FF3131 red) */
+.asap-v5-h1 {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 64px !important;
+  font-weight: 800 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.04em !important;
+  margin: 0 0 20px 0 !important;
+  color: var(--ink) !important;
 }
 
-/* Pulsing Status Dot before text */
-#paragraph-klI-pke0kX p::before {
-    content: "" !important;
-    display: inline-block !important;
-    width: 8px !important;
-    height: 8px !important;
-    background-color: #008000 !important;
-    border-radius: 50% !important;
-    box-shadow: 0 0 8px #008000 !important;
-    animation: pulse-dot 1.8s infinite !important;
+.asap-v5-h2 {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 48px !important;
+  font-weight: 800 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.038em !important;
+  margin: 0 0 16px 0 !important;
 }
 
-@keyframes pulse-dot {
-    0% {
-        opacity: 0.4;
-        transform: scale(0.9);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.2);
-    }
-
-    100% {
-        opacity: 0.4;
-        transform: scale(0.9);
-    }
+.asap-v5-section--dark .asap-v5-h2 {
+  color: var(--white) !important;
 }
 
-@keyframes shimmer-gradient {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
+.asap-v5-h1 .asap-red,
+.asap-v5-h2 .asap-red {
+  color: var(--red) !important;
+  display: block !important;
 }
 
-
-
-
-/* ==========================================================================
-   HERO SECTION LIGHT THEME STYLING
-   ========================================================================== */
-
-/* Crisp Light Background for the Hero Section */
-#section-vMgeo5IkgS {
-    background-color: #FFFFFF !important;
-    padding: 60px 0 !important;
-    color: #0F172A !important;
+@media (max-width: 768px) {
+  .asap-v5-h1 {
+    font-size: 42px !important;
+  }
+  .asap-v5-h2 {
+    font-size: 34px !important;
+  }
 }
 
-/* Eyebrow / Badge Tagline (Light Theme) */
-#paragraph-wQjh4ZZjjr p {
-    display: inline-block !important;
-    background: #EFF6FF !important;
-               /* Very subtle blue tint */
-    border: 1px solid #BFDBFE !important;
-          /* Light blue accent border */
-    color: #1D4ED8 !important;
-                     /* Professional dark blue text */
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.08em !important;
-    text-transform: uppercase !important;
-    padding: 6px 14px !important;
-    border-radius: 100px !important;
-    margin-bottom: 18px !important;
+/* 6. Flat V5 Buttons */
+.asap-v5-btn-primary {
+  background-color: var(--red) !important;
+  color: var(--white) !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 15px 28px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease !important;
 }
 
-/* Main Hero Heading (H1) */
-#heading-yLjOPOETae h1 {
-    color: #0F172A !important;
-                     /* Deep slate text for high readability */
-    font-size: 38px !important;
-    font-weight: 800 !important;
-    line-height: 1.25 !important;
-    letter-spacing: -0.02em !important;
-    margin-bottom: 18px !important;
+.asap-v5-btn-primary:hover {
+  background-color: #E02424 !important;
 }
 
-/* Sub-Heading Text */
-#sub-heading-sGgjjQuMVw h2 {
-    color: #475569 !important;
-                     /* Soft dark grey text */
-    font-size: 16px !important;
-    font-weight: 400 !important;
-    line-height: 1.6 !important;
+.asap-v5-btn-secondary {
+  background-color: var(--white) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 9999px !important;
+  padding: 15px 28px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease !important;
 }
 
-/* Bullet Points List */
-#bulletList-A42l0JnWex ul {
-    list-style: none !important;
-    margin-bottom: 32px !important;
-}
-
-
-/* Primary Call-to-Action Button */
-#button--Aq_0xtuzu_btn {
-    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
-    color: #FFFFFF !important;
-    font-size: 16px !important;
-    font-weight: 700 !important;
-    padding: 16px 32px !important;
-    border-radius: 12px !important;
-    border: none !important;
-    box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4) !important;
-    transition: all 0.3s ease !important;
-    cursor: pointer !important;
-}
-
-#button--Aq_0xtuzu_btn:hover {
-    transform: translateY(-2px) !important;
-    box-shadow: 0 15px 25px -5px rgba(37, 99, 235, 0.6) !important;
-    background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%) !important;
+.asap-v5-btn-secondary:hover {
+  background-color: #FAF8F5 !important;
 }

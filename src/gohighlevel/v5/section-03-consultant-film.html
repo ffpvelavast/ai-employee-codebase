@@ -1,0 +1,368 @@
+<!-- ==========================================================================
+     ASAP AI V5 - SECTION 03: CONSULTANT-LED APPLIED AI & FILM POSTER
+     File: src/gohighlevel/v5/section-03-consultant-film.html
+     
+     Usage:
+     - Paste into a single full-width GoHighLevel Custom HTML/JS element
+       inside a White (#FFFFFF) floating section.
+     - V5 Specs:
+       * Eyebrow: "03 —— CONSULTANT-LED APPLIED AI"
+       * Title: "Designed around" (#1A1A1A) / "your business." (#FF3131)
+       * 3 checkmarks with thin #E4DED4 dividers
+       * Right: Film poster on --grad-card (NO "asapai" wordmark),
+         "Meet your first AI Employee." top-left,
+         3D Chrome "a" bottom-right (~210px, fully inside card, no shadow/glow),
+         Flat #FF3131 play button with solid 7px rgba(255,49,49,0.22) ring + "Watch the film / 60 seconds · sound on".
+     ========================================================================== -->
+
+<div id="section-film" class="asap-v5-s3-wrap">
+  <div class="asap-v5-s3-grid">
+    <!-- Left Column -->
+    <div class="asap-v5-s3-left">
+      <div class="asap-v5-eyebrow">
+        <span>03</span>
+        <span class="asap-v5-eyebrow-line"></span>
+        <span>CONSULTANT-LED APPLIED AI</span>
+      </div>
+
+      <h2 class="asap-v5-s3-title">
+        Designed around<br>
+        <span class="asap-v5-red">your business.</span>
+      </h2>
+
+      <p class="asap-v5-s3-desc">
+        Not a chatbot template. Each AI Employee is designed for one job in your business, trained on your information and connected to the channels your customers already use.
+      </p>
+
+      <div class="asap-v5-s3-checks">
+        <div class="asap-v5-s3-check-row">
+          <span class="asap-v5-check-circle">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span>Replies in seconds, day and night, in your customers' language</span>
+        </div>
+
+        <div class="asap-v5-s3-check-row">
+          <span class="asap-v5-check-circle">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span>Books, qualifies and follows up, not just chats</span>
+        </div>
+
+        <div class="asap-v5-s3-check-row">
+          <span class="asap-v5-check-circle">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span>Hands over to your team when a person should step in</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Film Poster Card -->
+    <div class="asap-v5-s3-right">
+      <div class="asap-v5-film-poster" id="asapV5FilmPoster" role="button" tabindex="0" aria-label="Watch the 60-second film">
+        <div class="asap-v5-poster-heading">
+          Meet your first<br>
+          <span class="asap-v5-red">AI Employee.</span>
+        </div>
+
+        <!-- 3D Chrome "a" (no halo/shadow, fully inside card) -->
+        <img
+          src="https://assets.cdn.filesafe.space/VU1vYA2ZpTbrXSZ2wwtg/media/69099242561442473399a988.png"
+          alt=""
+          class="asap-v5-poster-chrome-a"
+          aria-hidden="true"
+        />
+
+        <!-- Play Button + Label -->
+        <div class="asap-v5-poster-play-row">
+          <div class="asap-v5-play-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          </div>
+          <div>
+            <div class="asap-v5-play-title">Watch the film</div>
+            <div class="asap-v5-play-sub">60 seconds · sound on</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Video Modal (Opens when poster is clicked) -->
+<div id="asapV5FilmModal" class="asap-v5-film-modal" aria-hidden="true">
+  <div class="asap-v5-film-modal-inner">
+    <button type="button" id="asapV5FilmClose" class="asap-v5-film-close" aria-label="Close video">&times;</button>
+    <div class="asap-v5-film-video-wrap">
+      <video id="asapV5FilmVideo" controls playsinline preload="none">
+        <source src="https://assets.cdn.filesafe.space/VU1vYA2ZpTbrXSZ2wwtg/media/69099242561442473399a988.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  .asap-v5-s3-wrap {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .asap-v5-s3-grid {
+    display: grid !important;
+    grid-template-columns: 1.05fr 1fr !important;
+    gap: 48px !important;
+    align-items: center !important;
+  }
+
+  .asap-v5-s3-wrap .asap-v5-eyebrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2em !important;
+    text-transform: uppercase !important;
+    color: #FF3131 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .asap-v5-s3-wrap .asap-v5-eyebrow-line {
+    display: inline-block !important;
+    width: 24px !important;
+    height: 1.5px !important;
+    background-color: #FF3131 !important;
+    opacity: 0.7 !important;
+  }
+
+  .asap-v5-s3-title {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 52px !important;
+    font-weight: 800 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.038em !important;
+    color: #1A1A1A !important;
+    margin: 0 0 18px 0 !important;
+  }
+
+  .asap-v5-s3-title .asap-v5-red,
+  .asap-v5-poster-heading .asap-v5-red {
+    color: #FF3131 !important;
+  }
+
+  .asap-v5-s3-desc {
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: #55565C !important;
+    margin: 0 0 28px 0 !important;
+    max-width: 480px !important;
+  }
+
+  .asap-v5-s3-checks {
+    border-top: 1px solid #E4DED4 !important;
+  }
+
+  .asap-v5-s3-check-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 15px 0 !important;
+    border-bottom: 1px solid #E4DED4 !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    color: #1A1A1A !important;
+    line-height: 1.45 !important;
+  }
+
+  .asap-v5-check-circle {
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 9999px !important;
+    background-color: #FF3131 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Film Poster Card */
+  .asap-v5-film-poster {
+    background: radial-gradient(120% 95% at 88% 105%, #8A1616 0%, #4A0E0E 35%, #1E1011 65%, #121213 90%) !important;
+    border-radius: 24px !important;
+    padding: 36px 32px !important;
+    min-height: 360px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+
+  .asap-v5-poster-heading {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.03em !important;
+    color: #FFFFFF !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  .asap-v5-poster-chrome-a {
+    position: absolute !important;
+    right: 14px !important;
+    bottom: 10px !important;
+    width: 210px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    pointer-events: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+    z-index: 1 !important;
+  }
+
+  .asap-v5-poster-play-row {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    position: relative !important;
+    z-index: 2 !important;
+    margin-top: 80px !important;
+  }
+
+  .asap-v5-play-btn {
+    width: 54px !important;
+    height: 54px !important;
+    border-radius: 9999px !important;
+    background-color: #FF3131 !important;
+    outline: 7px solid rgba(255, 49, 49, 0.22) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    box-shadow: none !important;
+    transition: transform 0.15s ease !important;
+  }
+
+  .asap-v5-film-poster:hover .asap-v5-play-btn {
+    transform: scale(1.05) !important;
+  }
+
+  .asap-v5-play-title {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    line-height: 1.25 !important;
+  }
+
+  .asap-v5-play-sub {
+    font-size: 13px !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Video Modal */
+  .asap-v5-film-modal {
+    display: none !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background-color: rgba(18, 18, 19, 0.9) !important;
+    z-index: 99999 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+  }
+  .asap-v5-film-modal.is-open {
+    display: flex !important;
+  }
+  .asap-v5-film-modal-inner {
+    width: 100% !important;
+    max-width: 860px !important;
+    position: relative !important;
+  }
+  .asap-v5-film-close {
+    position: absolute !important;
+    top: -40px !important;
+    right: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    font-size: 32px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+  }
+  .asap-v5-film-video-wrap video {
+    width: 100% !important;
+    border-radius: 16px !important;
+    background: #000000 !important;
+  }
+
+  @media (max-width: 768px) {
+    .asap-v5-s3-grid {
+      grid-template-columns: 1fr !important;
+      gap: 28px !important;
+    }
+    .asap-v5-s3-title {
+      font-size: 36px !important;
+    }
+    .asap-v5-film-poster {
+      min-height: 280px !important;
+      padding: 26px 22px !important;
+    }
+    .asap-v5-poster-heading {
+      font-size: 24px !important;
+    }
+    .asap-v5-poster-chrome-a {
+      width: 155px !important;
+      right: 8px !important;
+      bottom: 8px !important;
+    }
+    .asap-v5-poster-play-row {
+      margin-top: 64px !important;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  const poster = document.getElementById('asapV5FilmPoster');
+  const modal = document.getElementById('asapV5FilmModal');
+  const closeBtn = document.getElementById('asapV5FilmClose');
+  const video = document.getElementById('asapV5FilmVideo');
+  if (!poster || !modal) return;
+
+  function openModal() {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    if (video) {
+      video.play().catch(function() {});
+    }
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (video) {
+      video.pause();
+    }
+  }
+
+  poster.addEventListener('click', openModal);
+  poster.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openModal();
+    }
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closeModal();
+  });
+})();
+</script>

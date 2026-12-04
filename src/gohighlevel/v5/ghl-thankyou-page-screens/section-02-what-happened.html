@@ -1,0 +1,196 @@
+<!-- ==========================================================================
+     ASAP AI V5 - DEMO PAGE SECTION 02: WHAT JUST HAPPENED
+     File: src/gohighlevel/v5/ghl-thankyou-page-screens/section-02-what-happened.html
+     
+     Usage:
+     - Paste into a single full-width GoHighLevel Custom HTML/JS element
+       inside a White (#FFFFFF) floating section.
+     - V5 Specs:
+       * Eyebrow: "02 —— WHAT JUST HAPPENED"
+       * Title: "That was more" (#1A1A1A) / "than a chat." (#FF3131)
+       * 6-step cards (01-05 Beige #F4F0EB, NO border; 06 "Person ready" on --grad-card).
+       * No box-shadows anywhere.
+     ========================================================================== -->
+
+<div id="section-what-happened" class="asap-v5-d2-wrap">
+  <div class="asap-v5-d2-header">
+    <div>
+      <div class="asap-v5-eyebrow">
+        <span>02</span>
+        <span class="asap-v5-eyebrow-line"></span>
+        <span>WHAT JUST HAPPENED</span>
+      </div>
+      <h2 class="asap-v5-d2-title">
+        That was more<br>
+        <span class="asap-v5-red">than a chat.</span>
+      </h2>
+    </div>
+
+    <p class="asap-v5-d2-lead">
+      Your customer saw a helpful conversation. Behind it, your business got structure, context and a clear next step.
+    </p>
+  </div>
+
+  <div class="asap-v5-d2-grid">
+    <div class="asap-v5-d2-card">
+      <div class="asap-v5-d2-num">01</div>
+      <div class="asap-v5-d2-card-title">Customer asked</div>
+      <div class="asap-v5-d2-card-desc">In their own words, at any hour.</div>
+    </div>
+
+    <div class="asap-v5-d2-card">
+      <div class="asap-v5-d2-num">02</div>
+      <div class="asap-v5-d2-card-title">Intent recognised</div>
+      <div class="asap-v5-d2-card-desc">It knew they wanted to book.</div>
+    </div>
+
+    <div class="asap-v5-d2-card">
+      <div class="asap-v5-d2-num">03</div>
+      <div class="asap-v5-d2-card-title">Information used</div>
+      <div class="asap-v5-d2-card-desc">Your services and hours shaped the answer.</div>
+    </div>
+
+    <div class="asap-v5-d2-card">
+      <div class="asap-v5-d2-num">04</div>
+      <div class="asap-v5-d2-card-title">Next step offered</div>
+      <div class="asap-v5-d2-card-desc">Two open times, one held.</div>
+    </div>
+
+    <div class="asap-v5-d2-card">
+      <div class="asap-v5-d2-num">05</div>
+      <div class="asap-v5-d2-card-title">Action taken</div>
+      <div class="asap-v5-d2-card-desc">Simulated here. Live, it lands in your calendar.</div>
+    </div>
+
+    <div class="asap-v5-d2-card asap-v5-d2-card--dark">
+      <div class="asap-v5-d2-num">06</div>
+      <div class="asap-v5-d2-card-title">Person ready</div>
+      <div class="asap-v5-d2-card-desc">Your team steps in with full context, when needed.</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  .asap-v5-d2-wrap {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: #1A1A1A !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .asap-v5-d2-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    gap: 32px !important;
+    margin-bottom: 32px !important;
+  }
+
+  .asap-v5-d2-wrap .asap-v5-eyebrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2em !important;
+    text-transform: uppercase !important;
+    color: #FF3131 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .asap-v5-d2-wrap .asap-v5-eyebrow-line {
+    display: inline-block !important;
+    width: 24px !important;
+    height: 1.5px !important;
+    background-color: #FF3131 !important;
+    opacity: 0.7 !important;
+  }
+
+  .asap-v5-d2-title {
+    font-size: 52px !important;
+    font-weight: 800 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.038em !important;
+    margin: 0 !important;
+    color: #1A1A1A !important;
+  }
+
+  .asap-v5-d2-wrap .asap-v5-red { color: #FF3131 !important; }
+
+  .asap-v5-d2-lead {
+    font-size: 15.5px !important;
+    line-height: 1.6 !important;
+    color: #55565C !important;
+    max-width: 380px !important;
+    margin: 0 !important;
+  }
+
+  .asap-v5-d2-grid {
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .asap-v5-d2-card {
+    background-color: #F4F0EB !important;
+    border: none !important;
+    border-radius: 18px !important;
+    padding: 22px 18px !important;
+    box-shadow: none !important;
+  }
+
+  .asap-v5-d2-card--dark {
+    background: radial-gradient(120% 95% at 88% 105%, #8A1616 0%, #4A0E0E 35%, #1E1011 65%, #121213 90%) !important;
+    color: #FFFFFF !important;
+  }
+
+  .asap-v5-d2-num {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #FF3131 !important;
+    margin-bottom: 12px !important;
+    line-height: 1 !important;
+  }
+
+  .asap-v5-d2-card-title {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #1A1A1A !important;
+    line-height: 1.25 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .asap-v5-d2-card--dark .asap-v5-d2-card-title {
+    color: #FFFFFF !important;
+  }
+
+  .asap-v5-d2-card-desc {
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    color: #55565C !important;
+  }
+
+  .asap-v5-d2-card--dark .asap-v5-d2-card-desc {
+    color: rgba(255, 255, 255, 0.72) !important;
+  }
+
+  @media (max-width: 1024px) {
+    .asap-v5-d2-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .asap-v5-d2-header {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 14px !important;
+    }
+    .asap-v5-d2-title { font-size: 36px !important; }
+    .asap-v5-d2-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>

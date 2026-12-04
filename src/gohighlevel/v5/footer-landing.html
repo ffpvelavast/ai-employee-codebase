@@ -1,0 +1,184 @@
+<!-- ==========================================================================
+     ASAP AI V5 - LANDING PAGE FOOTER
+     File: src/gohighlevel/v5/footer-landing.html
+     
+     Usage:
+     - Paste into a single full-width GoHighLevel Custom HTML/JS element
+       inside a Dark Red Gradient (--grad) floating section at the bottom.
+     - V5 Specs:
+       * Wordmark "asapai" (red + white) + one line: "AI Employees, designed and managed for your business."
+       * NO "PEOPLE + AI = A BRIGHTER TOMORROW" tagline.
+       * 3 link columns: TALK TO US, EXPLORE, LEGAL.
+       * Bottom bar: "© 2026 ASAP AI Asia Pte Ltd. All rights reserved." | "Singapore · New York".
+     ========================================================================== -->
+
+<footer class="asap-v5-footer">
+  <div class="asap-v5-footer-top">
+    <!-- Brand Column -->
+    <div class="asap-v5-footer-brand">
+      <a href="https://demo.asapai.ai/landing-page-page" class="asap-v5-footer-logo" aria-label="ASAP AI Home">
+        <span class="asap-v5-f-red">asap</span><span class="asap-v5-f-white">ai</span>
+      </a>
+      <p class="asap-v5-footer-desc">
+        AI Employees, designed and managed for your business.
+      </p>
+    </div>
+
+    <!-- Columns -->
+    <div class="asap-v5-footer-cols">
+      <!-- TALK TO US -->
+      <div class="asap-v5-footer-col">
+        <div class="asap-v5-footer-col-title">TALK TO US</div>
+        <a href="https://wa.me/6590661077" target="_blank" rel="noopener noreferrer" class="asap-v5-footer-link">WhatsApp a consultant</a>
+        <a href="mailto:hello@asapai.ai" class="asap-v5-footer-link">hello@asapai.ai</a>
+      </div>
+
+      <!-- EXPLORE -->
+      <div class="asap-v5-footer-col">
+        <div class="asap-v5-footer-col-title">EXPLORE</div>
+        <button type="button" class="asap-v5-footer-link asap-v5-footer-btn" data-scroll="section-how-it-works,section-wpApvuEa-n">How it works</button>
+        <button type="button" class="asap-v5-footer-link asap-v5-footer-btn" data-scroll="section-ai-team,section-O_cxp_c5WE">AI roles</button>
+        <button type="button" class="asap-v5-footer-link asap-v5-footer-btn" data-scroll="section-faq,section-TKbM_hcXdN">FAQ</button>
+      </div>
+
+      <!-- THIS DEMO -->
+      <div class="asap-v5-footer-col">
+        <div class="asap-v5-footer-col-title">THIS DEMO</div>
+        <a href="https://demo.asapai.ai/landing-page-page" class="asap-v5-footer-link">Share with your team</a>
+        <a href="https://demo.asapai.ai/landing-page-page" class="asap-v5-footer-link">Start a new demo</a>
+      </div>
+
+      <!-- LEGAL -->
+      <div class="asap-v5-footer-col">
+        <div class="asap-v5-footer-col-title">LEGAL</div>
+        <a href="/privacy-policy" class="asap-v5-footer-link">Privacy Policy</a>
+        <a href="/terms-of-use" class="asap-v5-footer-link">Terms of Use</a>
+        <a href="/ai-disclosure" class="asap-v5-footer-link">AI disclosure</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Copyright Row -->
+  <div class="asap-v5-footer-bottom">
+    <span>&copy; 2026 ASAP AI Asia Pte Ltd. All rights reserved.</span>
+    <span>Singapore &middot; New York</span>
+  </div>
+</footer>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  .asap-v5-footer {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: #FFFFFF !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .asap-v5-footer-top {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 48px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .asap-v5-footer-brand {
+    max-width: 260px !important;
+  }
+
+  .asap-v5-footer-logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em !important;
+    line-height: 1 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .asap-v5-f-red { color: #FF3131 !important; }
+  .asap-v5-f-white { color: #FFFFFF !important; }
+
+  .asap-v5-footer-desc {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+    margin: 0 !important;
+  }
+
+  .asap-v5-footer-cols {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(120px, 1fr)) !important;
+    gap: 32px !important;
+  }
+
+  .asap-v5-footer-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .asap-v5-footer-col-title {
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    margin-bottom: 4px !important;
+  }
+
+  .asap-v5-footer-link {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+    text-decoration: none !important;
+    line-height: 1.45 !important;
+    transition: color 0.15s ease !important;
+  }
+
+  .asap-v5-footer-link:hover {
+    color: #FFFFFF !important;
+  }
+
+  .asap-v5-footer-btn {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+
+  .asap-v5-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+    padding-top: 22px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 16px !important;
+    font-size: 12px !important;
+    color: rgba(255, 255, 255, 0.45) !important;
+  }
+
+  @media (max-width: 768px) {
+    .asap-v5-footer-top {
+      flex-direction: column !important;
+      gap: 32px !important;
+      padding-bottom: 28px !important;
+    }
+    .asap-v5-footer-cols {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 28px 24px !important;
+      width: 100% !important;
+    }
+    .asap-v5-footer-bottom {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 8px !important;
+    }
+  }
+</style>

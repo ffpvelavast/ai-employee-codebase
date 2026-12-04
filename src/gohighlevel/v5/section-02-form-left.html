@@ -1,0 +1,164 @@
+<!-- ==========================================================================
+     ASAP AI V5 - SECTION 02: FORM LEFT (MEET YOUR FIRST AI EMPLOYEE)
+     File: src/gohighlevel/v5/section-02-form-left.html
+     
+     Usage:
+     - Paste into a GoHighLevel Custom HTML/JS element inside the Section 02 Left Column
+       (placed directly below the Hero section on the dark red gradient surface).
+     - V5 Specs:
+       * Eyebrow: "02 —— FREE PERSONALISED DEMO"
+       * Title: "Meet your first" (white) / "AI Employee." (#FF3131)
+       * 3 steps (01, 02, 03) with thin dividers (rgba(255,255,255,0.12))
+     ========================================================================== -->
+
+<div class="asap-v5-form-left">
+  <div class="asap-v5-eyebrow">
+    <span>02</span>
+    <span class="asap-v5-eyebrow-line"></span>
+    <span>FREE PERSONALISED DEMO</span>
+  </div>
+
+  <h2 class="asap-v5-form-title">
+    Meet your first<br>
+    <span class="asap-v5-red">AI Employee.</span>
+  </h2>
+
+  <p class="asap-v5-form-subtitle">
+    Give us your website. In about a minute, you'll talk to an AI Employee that greets, answers and books customers the way it would for your business.
+  </p>
+
+  <div class="asap-v5-form-steps">
+    <div class="asap-v5-form-step">
+      <div class="asap-v5-step-num">01</div>
+      <div class="asap-v5-step-text">
+        <div class="asap-v5-step-title">Your website in</div>
+        <div class="asap-v5-step-desc">Where your business already lives online</div>
+      </div>
+    </div>
+
+    <div class="asap-v5-form-step">
+      <div class="asap-v5-step-num">02</div>
+      <div class="asap-v5-step-text">
+        <div class="asap-v5-step-title">Built in about a minute</div>
+        <div class="asap-v5-step-desc">It learns your services, hours and contacts</div>
+      </div>
+    </div>
+
+    <div class="asap-v5-form-step">
+      <div class="asap-v5-step-num">03</div>
+      <div class="asap-v5-step-text">
+        <div class="asap-v5-step-title">Try it, keep the link</div>
+        <div class="asap-v5-step-desc">We send it to your WhatsApp</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  .asap-v5-form-left {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    text-align: left !important;
+    color: #FFFFFF !important;
+  }
+
+  .asap-v5-form-left .asap-v5-eyebrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2em !important;
+    text-transform: uppercase !important;
+    color: #FF3131 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .asap-v5-form-left .asap-v5-eyebrow-line {
+    display: inline-block !important;
+    width: 24px !important;
+    height: 1.5px !important;
+    background-color: #FF3131 !important;
+    opacity: 0.7 !important;
+  }
+
+  .asap-v5-form-title {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 52px !important;
+    font-weight: 800 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.038em !important;
+    color: #FFFFFF !important;
+    margin: 0 0 18px 0 !important;
+  }
+
+  .asap-v5-form-title .asap-v5-red {
+    color: #FF3131 !important;
+  }
+
+  .asap-v5-form-subtitle {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    margin: 0 0 32px 0 !important;
+    max-width: 440px !important;
+  }
+
+  .asap-v5-form-steps {
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+    max-width: 440px !important;
+  }
+
+  .asap-v5-form-step {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+    padding: 18px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .asap-v5-step-num {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #FF3131 !important;
+    line-height: 1.4 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .asap-v5-step-title {
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    line-height: 1.35 !important;
+    margin-bottom: 3px !important;
+  }
+
+  .asap-v5-step-desc {
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    line-height: 1.4 !important;
+  }
+
+  @media (max-width: 768px) {
+    .asap-v5-form-left .asap-v5-eyebrow {
+      font-size: 10.5px !important;
+      margin-bottom: 12px !important;
+    }
+    .asap-v5-form-title {
+      font-size: 36px !important;
+      margin-bottom: 14px !important;
+    }
+    .asap-v5-form-subtitle {
+      font-size: 15px !important;
+      margin-bottom: 24px !important;
+    }
+    .asap-v5-form-step {
+      padding: 14px 0 !important;
+      gap: 16px !important;
+    }
+  }
+</style>

@@ -1,486 +1,359 @@
 <!-- ==========================================================================
-     ASAP AI - LANDING PAGE HEADER (WITH NAVIGATION & MOBILE HAMBURGER)
+     ASAP AI - LANDING PAGE HEADER & MOBILE STICKY CTA BAR (V5 FINAL)
      Component File: src/gohighlevel/header-landing-page.html
      
      Usage:
      - Paste into a single GoHighLevel "Custom HTML / JS" element at the top of your Landing Page.
      
-     Features:
-     - Full standalone navigation bar with ASAP AI logo, 3 menu items, email badge,
-       and responsive mobile/tablet hamburger drawer.
-     - Smooth scroll on click to:
-         * "How it Works" -> #section-wpApvuEa-n
-         * "AI Roles"     -> #section-O_cxp_c5WE
-         * "FAQ"          -> #section-TKbM_hcXdN
-     - Auto sticky header with offset adjustment so section titles are not clipped.
-     - Automatically hides previous GHL header section #section-IiulQh_Vv9 if present.
+     V5 Specs Implemented:
+     - Light beige sticky header (#F4F0EB) with 1px #E4DED4 bottom border.
+     - Wordmark "asapai" on left (30px desktop, 24px mobile).
+     - Desktop nav: "How it works", "AI roles", "FAQ", "Support", and flat #FF3131 CTA "Create my AI demo ->".
+     - Desktop-only 3px red (#FF3131) scroll progress bar under the sticky nav (no text label).
+     - Mobile nav: Logo + Hamburger menu only.
+     - Mobile-only Sticky Bottom CTA Bar (390px): Opaque beige (#F4F0EB), 1px top line (#E4DED4),
+       flat red CTA "Create my AI demo ->" + WhatsApp icon.
+       Automatically hides via IntersectionObserver when the Demo Form (#demo-form / form section) is visible.
+     - No box-shadows, no blur.
      ========================================================================== -->
 
-<header id="asapMainHeader" class="asap-header-root">
-  <div class="asap-header-container">
-    
-    <!-- 1. Brand Logo -->
-    <a href="https://demo.asapai.ai/landing-page-page" class="asap-header-logo" aria-label="ASAP AI Home">
-      <picture>
-        <source media="(max-width: 640px)" srcset="https://images.leadconnectorhq.com/image/f_webp/q_80/r_480/u_https://assets.cdn.filesafe.space/VU1vYA2ZpTbrXSZ2wwtg/media/6a980b5f738fb3768deca63e.svg">
-        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/VU1vYA2ZpTbrXSZ2wwtg/media/6a980b5f738fb3768deca63e.svg" alt="ASAP AI" class="asap-logo-img">
-      </picture>
+<header id="asapMainHeader" class="asap-v5-header">
+  <div class="asap-v5-header-inner">
+    <!-- 1. Brand Wordmark -->
+    <a href="https://demo.asapai.ai/landing-page-page" class="asap-v5-logo" aria-label="ASAP AI Home">
+      <span class="asap-wordmark-red">asap</span><span class="asap-wordmark-ink">ai</span>
     </a>
 
-    <!-- 2. Desktop Navigation Menu Links -->
-    <nav class="asap-header-nav" id="asapDesktopNav" aria-label="Main Navigation">
-      <button type="button" class="asap-nav-link" data-scroll="section-wpApvuEa-n">How it Works</button>
-      <button type="button" class="asap-nav-link" data-scroll="section-O_cxp_c5WE">AI Roles</button>
-      <button type="button" class="asap-nav-link" data-scroll="section-TKbM_hcXdN">FAQ</button>
+    <!-- 2. Desktop Navigation -->
+    <nav class="asap-v5-nav" aria-label="Main Navigation">
+      <button type="button" class="asap-v5-nav-link" data-scroll="section-how-it-works,section-wpApvuEa-n">How it works</button>
+      <button type="button" class="asap-v5-nav-link" data-scroll="section-ai-team,section-O_cxp_c5WE">AI roles</button>
+      <button type="button" class="asap-v5-nav-link" data-scroll="section-faq,section-TKbM_hcXdN">FAQ</button>
+      <a href="mailto:hello@asapai.ai" class="asap-v5-nav-link">Support</a>
+      <button type="button" class="asap-v5-nav-cta" data-scroll="demo-form,section-form">
+        Create my AI demo
+      </button>
     </nav>
 
-    <!-- 3. Right Action Area: Support Email & Mobile Hamburger -->
-    <div class="asap-header-actions">
-      <!-- Support Email Badge -->
-      <a href="mailto:support@asapai.com" class="asap-support-badge" aria-label="Contact Support">
-        <span class="asap-status-dot"></span>
-        <span class="asap-support-email">support@asapai.com</span>
-      </a>
-
-      <!-- Mobile / Tablet Hamburger Toggle Button -->
-      <button type="button" id="asapBurgerBtn" class="asap-burger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span class="asap-burger-bar"></span>
-        <span class="asap-burger-bar"></span>
-        <span class="asap-burger-bar"></span>
-      </button>
-    </div>
-
+    <!-- 3. Mobile Hamburger Button -->
+    <button type="button" id="asapV5BurgerBtn" class="asap-v5-burger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
   </div>
 
-  <!-- 4. Mobile & Tablet Slide-down Navigation Drawer -->
-  <div id="asapNavDrawer" class="asap-nav-drawer" aria-hidden="true">
-    <div class="asap-drawer-inner">
-      <button type="button" class="asap-drawer-link" data-scroll="section-wpApvuEa-n">
-        <span>How it Works</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-      <button type="button" class="asap-drawer-link" data-scroll="section-O_cxp_c5WE">
-        <span>AI Roles</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-      <button type="button" class="asap-drawer-link" data-scroll="section-TKbM_hcXdN">
-        <span>FAQ</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-      <div class="asap-drawer-footer">
-        <a href="mailto:support@asapai.com" class="asap-drawer-email-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-          support@asapai.com
-        </a>
-      </div>
+  <!-- Desktop-only 3px scroll progress bar -->
+  <div class="asap-v5-progress-track">
+    <div id="asapV5ProgressBar" class="asap-v5-progress-fill"></div>
+  </div>
+
+  <!-- Mobile Slide-down Drawer -->
+  <div id="asapV5Drawer" class="asap-v5-drawer" aria-hidden="true">
+    <div class="asap-v5-drawer-inner">
+      <button type="button" class="asap-v5-drawer-link" data-scroll="section-how-it-works,section-wpApvuEa-n">How it works</button>
+      <button type="button" class="asap-v5-drawer-link" data-scroll="section-ai-team,section-O_cxp_c5WE">AI roles</button>
+      <button type="button" class="asap-v5-drawer-link" data-scroll="section-faq,section-TKbM_hcXdN">FAQ</button>
+      <a href="mailto:hello@asapai.ai" class="asap-v5-drawer-link">Support (hello@asapai.ai)</a>
     </div>
   </div>
 </header>
 
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+<!-- Mobile-only Sticky Bottom CTA Bar -->
+<div id="asapV5StickyBar" class="asap-v5-sticky-bar" aria-label="Quick actions">
+  <button type="button" class="asap-v5-sticky-cta" data-scroll="demo-form,section-form">
+    <span>Create my AI demo</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+  </button>
+  <a href="https://wa.me/6590661077" target="_blank" rel="noopener noreferrer" class="asap-v5-sticky-wa" aria-label="WhatsApp a consultant">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+  </a>
+</div>
 
-  /* If the old GHL section-IiulQh_Vv9 is still present in the page, keep it cleanly hidden */
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap');
+
+  /* Hide legacy GHL header if still present */
   #section-IiulQh_Vv9 {
     display: none !important;
   }
 
-  /* Root Header Element */
-  .asap-header-root {
-    width: 100% !important;
-    background-color: #0d0d0f !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  /* V5 Sticky Header */
+  .asap-v5-header {
     position: sticky !important;
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
+    width: 100% !important;
+    background-color: #F4F0EB !important;
+    border-bottom: 1px solid #E4DED4 !important;
     z-index: 9999 !important;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    box-sizing: border-box !important;
-    transition: background 0.3s ease, border-color 0.3s ease !important;
+    font-family: 'Inter', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    box-shadow: none !important;
   }
 
-  .asap-header-container {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 14px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    box-sizing: border-box;
+  .asap-v5-header-inner {
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+    padding: 14px 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
   }
 
-  /* Brand Logo */
-  .asap-header-logo {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-    flex-shrink: 0;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+  /* Wordmark */
+  .asap-v5-logo {
+    text-decoration: none !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  .asap-wordmark-red { color: #FF3131 !important; }
+  .asap-wordmark-ink { color: #1A1A1A !important; }
+
+  /* Desktop Nav */
+  .asap-v5-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 28px !important;
   }
 
-  .asap-header-logo:hover {
-    opacity: 0.92;
-    transform: translateY(-1px);
+  .asap-v5-nav-link {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #55565C !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: color 0.15s ease !important;
+  }
+  .asap-v5-nav-link:hover {
+    color: #1A1A1A !important;
   }
 
-  .asap-logo-img {
-    height: 38px;
-    width: auto;
-    max-height: 38px;
-    display: block;
-    object-fit: contain;
+  .asap-v5-nav-cta {
+    background-color: #FF3131 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    padding: 10px 20px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease !important;
+  }
+  .asap-v5-nav-cta:hover {
+    background-color: #E02424 !important;
   }
 
-  /* Desktop Navigation */
-  .asap-header-nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 auto 0 32px;
+  /* Desktop 3px Progress Bar */
+  .asap-v5-progress-track {
+    width: 100% !important;
+    height: 3px !important;
+    background-color: transparent !important;
+    position: relative !important;
+  }
+  .asap-v5-progress-fill {
+    height: 100% !important;
+    width: 0% !important;
+    background-color: #FF3131 !important;
+    transition: width 0.1s linear !important;
   }
 
-  .asap-nav-link {
-    background: transparent;
-    border: none;
-    color: #9ca3af;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 500;
-    padding: 8px 16px;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-    letter-spacing: -0.01em;
+  /* Mobile Burger & Drawer */
+  .asap-v5-burger {
+    display: none !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 9999px !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4DED4 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
   }
 
-  .asap-nav-link:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
+  .asap-v5-drawer {
+    display: none !important;
+    background-color: #F4F0EB !important;
+    border-top: 1px solid #E4DED4 !important;
+    padding: 12px 20px 20px !important;
+  }
+  .asap-v5-drawer.is-open {
+    display: block !important;
+  }
+  .asap-v5-drawer-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .asap-v5-drawer-link {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #E4DED4 !important;
+    padding: 12px 4px !important;
+    text-align: left !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #1A1A1A !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
   }
 
-  /* Right Action Area */
-  .asap-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
+  /* Mobile Sticky Bottom CTA Bar */
+  .asap-v5-sticky-bar {
+    display: none !important;
   }
 
-  /* Support Badge */
-  .asap-support-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    background: rgba(229, 46, 46, 0.08);
-    border: 1px solid rgba(229, 46, 46, 0.25);
-    padding: 7px 16px;
-    border-radius: 9999px;
-    color: #ff4d4d;
-    font-size: 13.5px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    transition: all 0.25s ease;
-    white-space: nowrap;
-  }
-
-  .asap-support-badge:hover {
-    background: rgba(229, 46, 46, 0.18);
-    border-color: rgba(229, 46, 46, 0.45);
-    color: #ffffff;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(229, 46, 46, 0.2);
-  }
-
-  .asap-status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: #22c55e;
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
-    display: inline-block;
-    flex-shrink: 0;
-  }
-
-  /* Mobile Hamburger Button */
-  .asap-burger-btn {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
-    cursor: pointer;
-    padding: 0;
-    box-sizing: border-box;
-    transition: all 0.2s ease;
-    margin-left: 4px;
-  }
-
-  .asap-burger-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.25);
-  }
-
-  .asap-burger-bar {
-    display: block;
-    width: 20px;
-    height: 2px;
-    background-color: #ffffff;
-    border-radius: 2px;
-    transition: transform 0.25s ease, opacity 0.25s ease;
-  }
-
-  /* Hamburger transform when open */
-  .asap-burger-btn.active .asap-burger-bar:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-  .asap-burger-btn.active .asap-burger-bar:nth-child(2) {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  .asap-burger-btn.active .asap-burger-bar:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  /* Mobile Drawer Menu */
-  .asap-nav-drawer {
-    display: none;
-    width: 100%;
-    background: rgba(13, 13, 15, 0.98);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
-    box-sizing: border-box;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
-    opacity: 0;
-  }
-
-  .asap-nav-drawer.open {
-    max-height: 400px;
-    opacity: 1;
-  }
-
-  .asap-drawer-inner {
-    padding: 18px 24px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .asap-drawer-link {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    color: #e5e7eb;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 15.5px;
-    font-weight: 500;
-    padding: 13px 18px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: all 0.2s ease;
-    width: 100%;
-    text-align: left;
-    box-sizing: border-box;
-  }
-
-  .asap-drawer-link:hover,
-  .asap-drawer-link:active {
-    background: rgba(229, 46, 46, 0.12);
-    border-color: rgba(229, 46, 46, 0.3);
-    color: #ffffff;
-    transform: translateX(4px);
-  }
-
-  .asap-drawer-footer {
-    margin-top: 8px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .asap-drawer-email-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px;
-    border-radius: 10px;
-    background: rgba(229, 46, 46, 0.08);
-    border: 1px solid rgba(229, 46, 46, 0.25);
-    color: #ff4d4d;
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all 0.2s ease;
-  }
-
-  .asap-drawer-email-btn:hover {
-    background: rgba(229, 46, 46, 0.18);
-    color: #ffffff;
-  }
-
-  /* ==========================================================================
-     RESPONSIVE BREAKPOINTS (Tablets & Mobile)
-     ========================================================================== */
-  @media (max-width: 991px) {
-    .asap-header-container {
-      padding: 12px 20px;
+  @media (max-width: 768px) {
+    .asap-v5-header-inner {
+      padding: 12px 16px !important;
     }
-
-    /* Hide desktop links */
-    .asap-header-nav {
+    .asap-v5-logo {
+      font-size: 24px !important;
+    }
+    .asap-v5-nav {
       display: none !important;
     }
-
-    /* Show hamburger */
-    .asap-burger-btn {
-      display: flex;
+    .asap-v5-progress-track {
+      display: none !important;
+    }
+    .asap-v5-burger {
+      display: inline-flex !important;
     }
 
-    .asap-nav-drawer {
-      display: block;
+    /* Sticky Bottom Bar on Mobile */
+    .asap-v5-sticky-bar {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      position: fixed !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      background-color: #F4F0EB !important;
+      border-top: 1px solid #E4DED4 !important;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom)) !important;
+      z-index: 9998 !important;
+      box-shadow: none !important;
+      transition: transform 0.22s ease, opacity 0.22s ease !important;
     }
-
-    .asap-logo-img {
-      height: 32px;
-      max-height: 32px;
+    .asap-v5-sticky-bar.hide {
+      transform: translateY(100%) !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
-  }
-
-  @media (max-width: 520px) {
-    .asap-header-container {
-      padding: 10px 16px;
+    .asap-v5-sticky-cta {
+      flex: 1 !important;
+      background-color: #FF3131 !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 9999px !important;
+      padding: 14px 20px !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      cursor: pointer !important;
+      box-shadow: none !important;
     }
-
-    .asap-logo-img {
-      height: 28px;
-      max-height: 28px;
-    }
-
-    .asap-support-badge {
-      font-size: 11.5px;
-      padding: 5px 12px;
-      max-width: 145px;
-    }
-
-    .asap-support-email {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .asap-burger-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-    }
-
-    .asap-burger-bar {
-      width: 18px;
+    .asap-v5-sticky-wa {
+      width: 48px !important;
+      height: 48px !important;
+      border-radius: 9999px !important;
+      background-color: #FFFFFF !important;
+      border: 1px solid #E4DED4 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+      box-shadow: none !important;
     }
   }
 </style>
 
 <script>
 (function() {
-  /**
-   * Smoothly scroll to target section ID with sticky header offset
-   */
-  function scrollToSection(sectionId) {
-    const targetEl = document.getElementById(sectionId) || document.querySelector('#' + sectionId);
-    if (targetEl) {
-      const headerEl = document.getElementById('asapMainHeader');
-      const headerHeight = headerEl ? headerEl.offsetHeight : 70;
-      const elementPosition = targetEl.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - (headerHeight + 10);
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
+  // 1. Desktop Scroll Progress Bar
+  function updateProgress() {
+    const bar = document.getElementById('asapV5ProgressBar');
+    if (!bar) return;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+    bar.style.width = pct + '%';
   }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
 
-  function initLandingHeader() {
-    const burgerBtn = document.getElementById('asapBurgerBtn');
-    const drawer = document.getElementById('asapNavDrawer');
-
-    // Hamburger button toggle
-    if (burgerBtn && drawer && !burgerBtn.dataset.bound) {
-      burgerBtn.dataset.bound = 'true';
-
-      burgerBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const isOpen = drawer.classList.contains('open');
-        if (isOpen) {
-          drawer.classList.remove('open');
-          burgerBtn.classList.remove('active');
-          burgerBtn.setAttribute('aria-expanded', 'false');
-          drawer.setAttribute('aria-hidden', 'true');
-        } else {
-          drawer.classList.add('open');
-          burgerBtn.classList.add('active');
-          burgerBtn.setAttribute('aria-expanded', 'true');
-          drawer.setAttribute('aria-hidden', 'false');
-        }
-      });
-
-      // Close drawer when clicking outside
-      document.addEventListener('click', function(e) {
-        if (!drawer.contains(e.target) && !burgerBtn.contains(e.target)) {
-          drawer.classList.remove('open');
-          burgerBtn.classList.remove('active');
-          burgerBtn.setAttribute('aria-expanded', 'false');
-          drawer.setAttribute('aria-hidden', 'true');
-        }
-      });
+  // 2. Smooth Scroll for Nav & Sticky CTA
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('[data-scroll]');
+    if (!btn) return;
+    const targets = (btn.getAttribute('data-scroll') || '').split(',');
+    let targetEl = null;
+    for (let i = 0; i < targets.length; i++) {
+      targetEl = document.getElementById(targets[i].trim()) || document.querySelector('.' + targets[i].trim());
+      if (targetEl) break;
     }
+    if (!targetEl && targets[0].includes('form')) {
+      targetEl = document.querySelector('#_builder-form, .ghl-form-wrap, [id*="form"]');
+    }
+    if (targetEl) {
+      e.preventDefault();
+      const drawer = document.getElementById('asapV5Drawer');
+      if (drawer) drawer.classList.remove('is-open');
+      const headerHeight = document.getElementById('asapMainHeader') ? document.getElementById('asapMainHeader').offsetHeight : 64;
+      const y = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
 
-    // Bind scroll handlers to navigation buttons
-    const navButtons = document.querySelectorAll('.asap-nav-link, .asap-drawer-link');
-    navButtons.forEach(function(btn) {
-      if (!btn.dataset.bound) {
-        btn.dataset.bound = 'true';
-        btn.addEventListener('click', function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-
-          // Close mobile drawer if open
-          if (drawer && burgerBtn) {
-            drawer.classList.remove('open');
-            burgerBtn.classList.remove('active');
-            burgerBtn.setAttribute('aria-expanded', 'false');
-            drawer.setAttribute('aria-hidden', 'true');
-          }
-
-          const sectionId = btn.getAttribute('data-scroll');
-          if (sectionId) {
-            scrollToSection(sectionId);
-          }
-        });
-      }
+  // 3. Mobile Hamburger Toggle
+  const burgerBtn = document.getElementById('asapV5BurgerBtn');
+  const drawer = document.getElementById('asapV5Drawer');
+  if (burgerBtn && drawer) {
+    burgerBtn.addEventListener('click', function() {
+      const isOpen = drawer.classList.toggle('is-open');
+      burgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
     });
   }
 
+  // 4. Hide Mobile Sticky CTA Bar when Form is visible on screen
+  function attachFormObserver() {
+    const stickyBar = document.getElementById('asapV5StickyBar');
+    const formTarget = document.querySelector('#demo-form, #_builder-form, .ghl-form-wrap');
+    if (!stickyBar || !formTarget || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        stickyBar.classList.toggle('hide', entry.isIntersecting);
+      });
+    }, { threshold: 0.1 });
+
+    observer.observe(formTarget);
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initLandingHeader);
+    document.addEventListener('DOMContentLoaded', attachFormObserver);
   } else {
-    initLandingHeader();
+    attachFormObserver();
   }
 })();
 </script>

@@ -1,0 +1,453 @@
+<!-- ==========================================================================
+     ASAP AI V5 - SECTION 01: HERO RIGHT (LIVE LOOPING PHONE CHAT)
+     File: src/gohighlevel/v5/section-01-hero-phone.html
+     
+     Usage:
+     - Paste into a GoHighLevel Custom HTML/JS element inside the Hero Right Column.
+     - V5 Specs:
+       * Plain beige background behind phone (NO 3D chrome "a" mascot).
+       * Flat #151515 phone frame (NO box-shadow).
+       * Flat 2D "a" avatar in header + "• LIVE" badge.
+       * Messages arrive one by one, pushing older ones up under header (top fade),
+         typing dots before each AI reply, loops after 4 seconds.
+       * Respects prefers-reduced-motion (shows final frame).
+       * Flat "Booked at 11:43 pm / Replied in 2.1 seconds" chip with 1px #E4DED4 border
+         on phone's right edge (desktop), centered below phone (mobile).
+     ========================================================================== -->
+
+<div class="asap-v5-hero-phone-wrap">
+  <div class="asap-v5-phone-frame">
+    <!-- Dynamic Island -->
+    <div class="asap-v5-phone-notch"></div>
+
+    <!-- Phone Screen -->
+    <div class="asap-v5-phone-screen">
+      <!-- Chat Header -->
+      <div class="asap-v5-chat-header">
+        <div class="asap-v5-chat-header-left">
+          <div class="asap-v5-avatar-2d">
+            <span class="asap-v5-avatar-a">a</span>
+            <span class="asap-v5-avatar-dot"></span>
+          </div>
+          <div>
+            <div class="asap-v5-chat-name">Your AI Employee</div>
+            <div class="asap-v5-chat-meta">WhatsApp · 11:42 pm</div>
+          </div>
+        </div>
+        <div class="asap-v5-live-pill">
+          <span class="asap-v5-live-dot"></span>
+          <span>LIVE</span>
+        </div>
+      </div>
+
+      <!-- Chat Body (Scrolls upward as messages arrive) -->
+      <div class="asap-v5-chat-body-wrap">
+        <div class="asap-v5-chat-top-fade"></div>
+        <div id="asapHeroChatFeed" class="asap-v5-chat-feed"></div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="asapHeroTyping" class="asap-v5-typing-row" style="display: none;">
+        <div class="asap-v5-typing-bubble">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="asap-v5-chat-input-bar">
+        <div class="asap-v5-chat-input-placeholder">Message</div>
+        <div class="asap-v5-chat-send-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flat "Booked" Chip -->
+  <div id="asapHeroBookedChip" class="asap-v5-booked-chip">
+    <div class="asap-v5-booked-icon">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <div>
+      <div class="asap-v5-booked-title">Booked at 11:43 pm</div>
+      <div class="asap-v5-booked-sub">Replied in 2.1 seconds</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .asap-v5-hero-phone-wrap {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    padding: 8px 0 !important;
+  }
+
+  .asap-v5-phone-frame {
+    width: 310px !important;
+    max-width: 100% !important;
+    background-color: #151515 !important;
+    border-radius: 42px !important;
+    padding: 10px !important;
+    position: relative !important;
+    box-shadow: none !important;
+  }
+
+  .asap-v5-phone-notch {
+    width: 84px !important;
+    height: 22px !important;
+    background-color: #151515 !important;
+    border-radius: 9999px !important;
+    position: absolute !important;
+    top: 16px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 10 !important;
+  }
+
+  .asap-v5-phone-screen {
+    background-color: #F4F0EB !important;
+    border-radius: 33px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 500px !important;
+    position: relative !important;
+  }
+
+  .asap-v5-chat-header {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #E4DED4 !important;
+    padding: 36px 14px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-shrink: 0 !important;
+    z-index: 5 !important;
+  }
+
+  .asap-v5-chat-header-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .asap-v5-avatar-2d {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 9999px !important;
+    background-color: #1A1A1A !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    flex-shrink: 0 !important;
+  }
+  .asap-v5-avatar-a {
+    color: #FFFFFF !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    margin-top: -1px !important;
+  }
+  .asap-v5-avatar-dot {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 9999px !important;
+    background-color: #FF3131 !important;
+    position: absolute !important;
+    top: 1px !important;
+    right: 1px !important;
+  }
+
+  .asap-v5-chat-name {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    color: #1A1A1A !important;
+    line-height: 1.2 !important;
+  }
+  .asap-v5-chat-meta {
+    font-size: 10.5px !important;
+    color: #8A8A90 !important;
+    line-height: 1.2 !important;
+  }
+
+  .asap-v5-live-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    color: #FF3131 !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 9999px !important;
+    padding: 3px 8px !important;
+  }
+  .asap-v5-live-dot {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 9999px !important;
+    background-color: #FF3131 !important;
+    outline: 3px solid rgba(255, 49, 49, 0.18) !important;
+  }
+
+  .asap-v5-chat-body-wrap {
+    flex: 1 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    padding: 12px !important;
+  }
+
+  .asap-v5-chat-top-fade {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 28px !important;
+    background: linear-gradient(to bottom, #F4F0EB, rgba(244, 240, 235, 0)) !important;
+    z-index: 3 !important;
+    pointer-events: none !important;
+  }
+
+  .asap-v5-chat-feed {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .asap-v5-msg {
+    max-width: 84% !important;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    font-size: 12px !important;
+    line-height: 1.42 !important;
+    animation: asapMsgIn 0.25s ease forwards !important;
+  }
+
+  .asap-v5-msg--ai {
+    align-self: flex-start !important;
+    background-color: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border: 1px solid #E4DED4 !important;
+    border-bottom-left-radius: 4px !important;
+  }
+
+  .asap-v5-msg--user {
+    align-self: flex-end !important;
+    background-color: #1A1A1A !important;
+    color: #FFFFFF !important;
+    border-bottom-right-radius: 4px !important;
+  }
+
+  .asap-v5-msg-time {
+    font-size: 9.5px !important;
+    margin-top: 4px !important;
+    opacity: 0.6 !important;
+  }
+
+  @keyframes asapMsgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .asap-v5-typing-row {
+    padding: 0 12px 8px !important;
+  }
+  .asap-v5-typing-bubble {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 14px !important;
+    padding: 8px 12px !important;
+  }
+  .asap-v5-typing-bubble span {
+    width: 5px !important;
+    height: 5px !important;
+    border-radius: 9999px !important;
+    background-color: #8A8A90 !important;
+    animation: asapTypingBounce 1s infinite ease-in-out !important;
+  }
+  .asap-v5-typing-bubble span:nth-child(2) { animation-delay: 0.15s !important; }
+  .asap-v5-typing-bubble span:nth-child(3) { animation-delay: 0.3s !important; }
+
+  @keyframes asapTypingBounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40% { transform: translateY(-3px); opacity: 1; }
+  }
+
+  .asap-v5-chat-input-bar {
+    background-color: #FFFFFF !important;
+    border-top: 1px solid #E4DED4 !important;
+    padding: 10px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .asap-v5-chat-input-placeholder {
+    flex: 1 !important;
+    background-color: #F4F0EB !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 9999px !important;
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+    color: #8A8A90 !important;
+  }
+
+  .asap-v5-chat-send-btn {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 9999px !important;
+    background-color: #FF3131 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Flat Booked Chip */
+  .asap-v5-booked-chip {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 16px !important;
+    padding: 10px 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-shadow: none !important;
+    position: absolute !important;
+    right: -28px !important;
+    bottom: 130px !important;
+    z-index: 15 !important;
+    transition: opacity 0.25s ease, transform 0.25s ease !important;
+  }
+
+  .asap-v5-booked-icon {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 9999px !important;
+    background-color: #DCFCE7 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .asap-v5-booked-title {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    color: #1A1A1A !important;
+    line-height: 1.2 !important;
+  }
+
+  .asap-v5-booked-sub {
+    font-size: 11px !important;
+    color: #55565C !important;
+    line-height: 1.2 !important;
+  }
+
+  @media (max-width: 768px) {
+    .asap-v5-booked-chip {
+      position: static !important;
+      margin-top: 14px !important;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  const feedEl = document.getElementById('asapHeroChatFeed');
+  const typingEl = document.getElementById('asapHeroTyping');
+  const bookedChip = document.getElementById('asapHeroBookedChip');
+  if (!feedEl) return;
+
+  const messages = [
+    {
+      sender: 'ai',
+      text: 'Sure, let me check Friday for you… I have 10:30am free, or Thursday at 2pm. Which works better?',
+      time: '11:42 pm'
+    },
+    {
+      sender: 'user',
+      text: 'Friday 10:30 please. I can only do mornings.',
+      time: '11:43 pm'
+    },
+    {
+      sender: 'ai',
+      text: "I hear you, mornings it is. You're booked for Friday at 10:30am. Your calendar invite is on its way.",
+      time: '11:43 pm',
+      showBooked: true
+    },
+    {
+      sender: 'user',
+      text: 'Great! Can I bring my sister too?',
+      time: '11:44 pm'
+    }
+  ];
+
+  function createBubble(msg) {
+    const div = document.createElement('div');
+    div.className = 'asap-v5-msg asap-v5-msg--' + msg.sender;
+    div.innerHTML = '<div>' + msg.text + '</div><div class="asap-v5-msg-time">' + msg.time + '</div>';
+    return div;
+  }
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    messages.forEach(function(m) {
+      feedEl.appendChild(createBubble(m));
+    });
+    if (bookedChip) bookedChip.style.opacity = '1';
+    return;
+  }
+
+  let step = 0;
+  let loopTimer = null;
+
+  function runSequence() {
+    if (step === 0) {
+      feedEl.innerHTML = '';
+      if (bookedChip) bookedChip.style.opacity = '0';
+    }
+
+    if (step >= messages.length) {
+      loopTimer = setTimeout(function() {
+        step = 0;
+        runSequence();
+      }, 4000);
+      return;
+    }
+
+    const msg = messages[step];
+    if (msg.sender === 'ai') {
+      if (typingEl) typingEl.style.display = 'block';
+      loopTimer = setTimeout(function() {
+        if (typingEl) typingEl.style.display = 'none';
+        feedEl.appendChild(createBubble(msg));
+        if (msg.showBooked && bookedChip) {
+          bookedChip.style.opacity = '1';
+        }
+        step++;
+        loopTimer = setTimeout(runSequence, 1300);
+      }, 950);
+    } else {
+      feedEl.appendChild(createBubble(msg));
+      step++;
+      loopTimer = setTimeout(runSequence, 1100);
+    }
+  }
+
+  runSequence();
+})();
+</script>

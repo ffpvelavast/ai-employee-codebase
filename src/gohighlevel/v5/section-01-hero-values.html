@@ -1,0 +1,109 @@
+<!-- ==========================================================================
+     ASAP AI V5 - SECTION 01: HERO FOUR VALUES (2x2 GRID)
+     File: src/gohighlevel/v5/section-01-hero-values.html
+     
+     Usage:
+     - Paste into a GoHighLevel Custom HTML/JS element directly below Hero Left.
+     - V5 Specs: 2x2 grid on desktop, 1 column on mobile.
+       Red 20px line icons (zap, calendar, users, shield), 1.8 stroke.
+       1px #E4DED4 line dividers, NO cards, NO shadows.
+     ========================================================================== -->
+
+<div class="asap-v5-values-grid">
+  <!-- 1. Replies in seconds -->
+  <div class="asap-v5-value-item">
+    <div class="asap-v5-value-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF3131" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+    </div>
+    <div class="asap-v5-value-text">
+      <div class="asap-v5-value-title">Replies in seconds</div>
+      <div class="asap-v5-value-desc">Day and night, in 54 languages</div>
+    </div>
+  </div>
+
+  <!-- 2. Books the appointment -->
+  <div class="asap-v5-value-item">
+    <div class="asap-v5-value-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF3131" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+    </div>
+    <div class="asap-v5-value-text">
+      <div class="asap-v5-value-title">Books the appointment</div>
+      <div class="asap-v5-value-desc">Straight into your calendar</div>
+    </div>
+  </div>
+
+  <!-- 3. Hands over to your team -->
+  <div class="asap-v5-value-item">
+    <div class="asap-v5-value-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF3131" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+    </div>
+    <div class="asap-v5-value-text">
+      <div class="asap-v5-value-title">Hands over to your team</div>
+      <div class="asap-v5-value-desc">With a summary, when it matters</div>
+    </div>
+  </div>
+
+  <!-- 4. Managed for you -->
+  <div class="asap-v5-value-item">
+    <div class="asap-v5-value-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF3131" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+    </div>
+    <div class="asap-v5-value-text">
+      <div class="asap-v5-value-title">Managed for you</div>
+      <div class="asap-v5-value-desc">Designed and run by ASAP AI</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .asap-v5-values-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    border-top: 1px solid #E4DED4 !important;
+    margin-top: 28px !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+
+  .asap-v5-value-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding: 18px 16px 18px 0 !important;
+    border-bottom: 1px solid #E4DED4 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .asap-v5-value-icon {
+    flex-shrink: 0 !important;
+    margin-top: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .asap-v5-value-title {
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    color: #1A1A1A !important;
+    line-height: 1.3 !important;
+    margin-bottom: 3px !important;
+  }
+
+  .asap-v5-value-desc {
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    color: #55565C !important;
+    line-height: 1.4 !important;
+  }
+
+  @media (max-width: 768px) {
+    .asap-v5-values-grid {
+      grid-template-columns: 1fr !important;
+      margin-top: 24px !important;
+    }
+    .asap-v5-value-item {
+      padding: 14px 0 !important;
+    }
+  }
+</style>

@@ -1,0 +1,464 @@
+<!-- ==========================================================================
+     ASAP AI V5 - SECTION 04: THE COST OF A SLOW RESPONSE & ROI CALCULATOR
+     File: src/gohighlevel/v5/section-04-cost-calculator.html
+     
+     Usage:
+     - Paste into a single full-width GoHighLevel Custom HTML/JS element
+       inside a Dark Red Gradient (--grad) floating section.
+     - V5 Specs:
+       * Eyebrow: "04 —— THE COST OF A SLOW RESPONSE"
+       * Title: "Your next customer" (white) / "won't wait." (#FF3131)
+       * Stat cards (8x, 86%): white 5% fill, 1px white 12% border.
+       * Sources under 8x & 86%: 10px, white at 32%, one line with small (i) icon.
+       * Calculator card: Flat white, NO shadow, labels in #1A1A1A ink.
+         Default values: 20 missed/wk, S$300 avg sale, 30% close rate ->
+         S$93,600/year, S$1,800/week, S$7,800/month.
+       * Bottom CTA: Flat #FF3131 pill "Create my AI demo ->" + "What if you never missed that first moment?"
+     ========================================================================== -->
+
+<div id="section-cost" class="asap-v5-s4-wrap">
+  <!-- Top Header Row -->
+  <div class="asap-v5-s4-header">
+    <div>
+      <div class="asap-v5-eyebrow">
+        <span>04</span>
+        <span class="asap-v5-eyebrow-line"></span>
+        <span>THE COST OF A SLOW RESPONSE</span>
+      </div>
+      <h2 class="asap-v5-s4-title">
+        Your next customer<br>
+        <span class="asap-v5-red">won't wait.</span>
+      </h2>
+    </div>
+
+    <p class="asap-v5-s4-lead">
+      Every missed call or unanswered message after hours is a customer who asked someone else. Most businesses can't reply in minutes. An AI Employee can, every time.
+    </p>
+  </div>
+
+  <!-- 3-Column Cards Grid -->
+  <div class="asap-v5-s4-grid">
+    <!-- Stat Card 1: 8x -->
+    <div class="asap-v5-stat-card">
+      <div>
+        <div class="asap-v5-stat-num asap-v5-red">8x</div>
+        <div class="asap-v5-stat-desc">
+          higher conversion when first contact happens within five minutes, compared with later that day.
+        </div>
+      </div>
+      <div class="asap-v5-stat-source">
+        <span class="asap-v5-info-i">i</span>
+        <span>InsideSales, Lead Response research (2021)</span>
+      </div>
+    </div>
+
+    <!-- Stat Card 2: 86% -->
+    <div class="asap-v5-stat-card">
+      <div>
+        <div class="asap-v5-stat-num">86%</div>
+        <div class="asap-v5-stat-desc">
+          of Singapore marketers say they struggle to respond to customers promptly. Asia-Pacific: 71%.
+        </div>
+      </div>
+      <div class="asap-v5-stat-source">
+        <span class="asap-v5-info-i">i</span>
+        <span>Salesforce, State of Marketing (June 2026)</span>
+      </div>
+    </div>
+
+    <!-- Calculator Card -->
+    <div class="asap-v5-calc-card">
+      <div class="asap-v5-calc-eyebrow">YOUR REVENUE AT RISK</div>
+
+      <!-- Slider 1: Missed enquiries a week -->
+      <div class="asap-v5-slider-group">
+        <div class="asap-v5-slider-row">
+          <label for="asapCalcMissed">Missed enquiries a week</label>
+          <span id="asapCalcMissedVal" class="asap-v5-slider-val">20</span>
+        </div>
+        <input type="range" id="asapCalcMissed" class="asap-v5-range" min="1" max="100" step="1" value="20" />
+      </div>
+
+      <!-- Slider 2: Average sale value -->
+      <div class="asap-v5-slider-group">
+        <div class="asap-v5-slider-row">
+          <label for="asapCalcSale">Average sale value</label>
+          <span id="asapCalcSaleVal" class="asap-v5-slider-val">S$300</span>
+        </div>
+        <input type="range" id="asapCalcSale" class="asap-v5-range" min="50" max="5000" step="50" value="300" />
+      </div>
+
+      <!-- Slider 3: Close rate -->
+      <div class="asap-v5-slider-group">
+        <div class="asap-v5-slider-row">
+          <label for="asapCalcClose">Close rate</label>
+          <span id="asapCalcCloseVal" class="asap-v5-slider-val">30%</span>
+        </div>
+        <input type="range" id="asapCalcClose" class="asap-v5-range" min="5" max="80" step="5" value="30" />
+      </div>
+
+      <!-- Output -->
+      <div class="asap-v5-calc-output">
+        <div>
+          <div class="asap-v5-calc-out-label">At risk each year</div>
+          <div id="asapCalcYear" class="asap-v5-calc-year">S$93,600</div>
+        </div>
+        <div class="asap-v5-calc-sub-right">
+          <div id="asapCalcWeek">S$1,800 a week</div>
+          <div id="asapCalcMonth">S$7,800 a month</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom CTA Row -->
+  <div class="asap-v5-s4-footer">
+    <button type="button" class="asap-v5-btn-primary" data-scroll="demo-form,section-form">
+      <span>Create my AI demo</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </button>
+    <span class="asap-v5-s4-note">What if you never missed that first moment?</span>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  .asap-v5-s4-wrap {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: #FFFFFF !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .asap-v5-s4-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    gap: 32px !important;
+    margin-bottom: 36px !important;
+  }
+
+  .asap-v5-s4-wrap .asap-v5-eyebrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2em !important;
+    text-transform: uppercase !important;
+    color: #FF3131 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .asap-v5-s4-wrap .asap-v5-eyebrow-line {
+    display: inline-block !important;
+    width: 24px !important;
+    height: 1.5px !important;
+    background-color: #FF3131 !important;
+    opacity: 0.7 !important;
+  }
+
+  .asap-v5-s4-title {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 52px !important;
+    font-weight: 800 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.038em !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+  }
+
+  .asap-v5-s4-wrap .asap-v5-red {
+    color: #FF3131 !important;
+  }
+
+  .asap-v5-s4-lead {
+    font-size: 15.5px !important;
+    line-height: 1.6 !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    max-width: 400px !important;
+    margin: 0 !important;
+  }
+
+  .asap-v5-s4-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1.25fr !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+
+  /* Stat Cards */
+  .asap-v5-stat-card {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 20px !important;
+    padding: 28px 24px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+    box-shadow: none !important;
+  }
+
+  .asap-v5-stat-num {
+    font-size: 56px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.04em !important;
+    color: #FFFFFF !important;
+    margin-bottom: 16px !important;
+  }
+
+  .asap-v5-stat-desc {
+    font-size: 14.5px !important;
+    line-height: 1.55 !important;
+    color: rgba(255, 255, 255, 0.78) !important;
+  }
+
+  .asap-v5-stat-source {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    color: rgba(255, 255, 255, 0.32) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .asap-v5-info-i {
+    width: 13px !important;
+    height: 13px !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 8.5px !important;
+    font-weight: 700 !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Calculator Card */
+  .asap-v5-calc-card {
+    background-color: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 26px 24px !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .asap-v5-calc-eyebrow {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: #FF3131 !important;
+    margin-bottom: 18px !important;
+  }
+
+  .asap-v5-slider-group {
+    margin-bottom: 16px !important;
+  }
+
+  .asap-v5-slider-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 8px !important;
+  }
+
+  .asap-v5-slider-row label {
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #1A1A1A !important;
+    margin: 0 !important;
+  }
+
+  .asap-v5-slider-val {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #1A1A1A !important;
+  }
+
+  /* Range Input Styling */
+  .asap-v5-range {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 100% !important;
+    height: 4px !important;
+    border-radius: 9999px !important;
+    background: #E4DED4 !important;
+    outline: none !important;
+    cursor: pointer !important;
+  }
+
+  .asap-v5-range::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 9999px !important;
+    background: #FFFFFF !important;
+    border: 3px solid #FF3131 !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+
+  .asap-v5-range::-moz-range-thumb {
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 9999px !important;
+    background: #FFFFFF !important;
+    border: 3px solid #FF3131 !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+
+  .asap-v5-calc-output {
+    border-top: 1px solid #E4DED4 !important;
+    padding-top: 16px !important;
+    margin-top: 4px !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+
+  .asap-v5-calc-out-label {
+    font-size: 12px !important;
+    color: #8A8A90 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .asap-v5-calc-year {
+    font-size: 34px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.03em !important;
+    color: #1A1A1A !important;
+  }
+
+  .asap-v5-calc-sub-right {
+    text-align: right !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    color: #55565C !important;
+  }
+
+  /* Bottom Footer CTA */
+  .asap-v5-s4-footer {
+    margin-top: 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 20px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .asap-v5-s4-wrap .asap-v5-btn-primary {
+    background-color: #FF3131 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    padding: 15px 28px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+
+  .asap-v5-s4-note {
+    font-size: 14px !important;
+    font-style: italic !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+  }
+
+  @media (max-width: 960px) {
+    .asap-v5-s4-header {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 16px !important;
+    }
+    .asap-v5-s4-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .asap-v5-s4-title {
+      font-size: 36px !important;
+    }
+    .asap-v5-calc-year {
+      font-size: 28px !important;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  function initCalc() {
+    const missedInput = document.getElementById('asapCalcMissed');
+    const saleInput = document.getElementById('asapCalcSale');
+    const closeInput = document.getElementById('asapCalcClose');
+    if (!missedInput || !saleInput || !closeInput || missedInput.dataset.asapInit) return;
+    missedInput.dataset.asapInit = 'true';
+
+    const missedValEl = document.getElementById('asapCalcMissedVal');
+    const saleValEl = document.getElementById('asapCalcSaleVal');
+    const closeValEl = document.getElementById('asapCalcCloseVal');
+    const yearEl = document.getElementById('asapCalcYear');
+    const weekEl = document.getElementById('asapCalcWeek');
+    const monthEl = document.getElementById('asapCalcMonth');
+
+    function formatSGD(num) {
+      return 'S$' + Math.round(num).toLocaleString('en-SG');
+    }
+
+    function paintTrack(input) {
+      const min = parseFloat(input.min) || 0;
+      const max = parseFloat(input.max) || 100;
+      const val = parseFloat(input.value) || 0;
+      const pct = ((val - min) / (max - min)) * 100;
+      input.style.setProperty('background', 'linear-gradient(to right, #FF3131 ' + pct + '%, #E4DED4 ' + pct + '%)', 'important');
+    }
+
+    function updateCalculator() {
+      const missed = parseFloat(missedInput.value) || 0;
+      const sale = parseFloat(saleInput.value) || 0;
+      const closePct = (parseFloat(closeInput.value) || 0) / 100;
+
+      if (missedValEl) missedValEl.textContent = missed;
+      if (saleValEl) saleValEl.textContent = formatSGD(sale);
+      if (closeValEl) closeValEl.textContent = Math.round(closePct * 100) + '%';
+
+      const weekly = missed * sale * closePct;
+      const annual = weekly * 52;
+      const monthly = annual / 12;
+
+      if (yearEl) yearEl.textContent = formatSGD(annual);
+      if (weekEl) weekEl.textContent = formatSGD(weekly) + ' a week';
+      if (monthEl) monthEl.textContent = formatSGD(monthly) + ' a month';
+
+      paintTrack(missedInput);
+      paintTrack(saleInput);
+      paintTrack(closeInput);
+    }
+
+    missedInput.addEventListener('input', updateCalculator);
+    saleInput.addEventListener('input', updateCalculator);
+    closeInput.addEventListener('input', updateCalculator);
+    updateCalculator();
+  }
+
+  initCalc();
+  new MutationObserver(initCalc).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
